@@ -8,8 +8,8 @@ const ENERGY_SUBMIT_URL =
 
     return {
 
-        student_id:
-            participantInfo.student_id || "",
+        research_id:
+            participantInfo.research_id || "",
 
         gender:
             participantInfo.gender || "",
@@ -153,28 +153,31 @@ async function submitEnergyAnswers(
 function requestSubmissionInfo() {
 
     // =========================
-    // 1. 輸入學號
+    // 1. 輸入研究編號
     // =========================
-    const studentId =
+    const researchId =
         window.prompt(
-            "請輸入你的學號："
+            "請輸入你的研究編號："
         );
 
 
     /*
      * 按「取消」
      */
-    if (studentId === null) {
+    if (researchId === null) {
 
         return null;
 
     }
 
 
-    if (!studentId.trim()) {
+    /*
+     * 不可空白
+     */
+    if (!researchId.trim()) {
 
         window.alert(
-            "學號不可空白，請重新送出。"
+            "研究編號不可空白，請重新送出。"
         );
 
         return null;
@@ -183,7 +186,7 @@ function requestSubmissionInfo() {
 
 
     // =========================
-    // 2. 輸入性別
+    // 2. 輸入生理性別
     // =========================
     const genderInput =
         window.prompt(
@@ -193,9 +196,6 @@ function requestSubmissionInfo() {
         );
 
 
-    /*
-     * 按「取消」
-     */
     if (genderInput === null) {
 
         return null;
@@ -227,10 +227,11 @@ function requestSubmissionInfo() {
 
     }
 
+
     return {
 
-        student_id:
-            studentId.trim(),
+        research_id:
+            researchId.trim(),
 
         gender:
             gender

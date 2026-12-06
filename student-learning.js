@@ -6576,20 +6576,19 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        /* B5：防止重複正式儲存 */
+        /* B5：正式儲存確認 */
 
-        if (localStorage.getItem(savedKey) === "yes") {
-
-            window.location.reload();
+        if (!confirmAnswerSave()) {
 
             return;
 
         }
 
+        /* B5：防止重複正式儲存 */
 
-        /* B5：正式儲存確認 */
+        if (localStorage.getItem(savedKey) === "yes") {
 
-        if (!confirmAnswerSave()) {
+            window.location.reload();
 
             return;
 
@@ -7182,6 +7181,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
+            if (
+                localStorage.getItem(challenge1SavedKey)
+                === "yes"
+            ) {
+
+                window.location.reload();
+
+                return;
+
+            }
+
             const answers =
                 getChallenge1Answers();
 
@@ -7277,6 +7287,17 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             if (!confirmAnswerSave()) {
+
+                return;
+
+            }
+
+            if (
+                localStorage.getItem(challenge2SavedKey)
+                === "yes"
+            ) {
+
+                window.location.reload();
 
                 return;
 
@@ -7523,19 +7544,19 @@ document.addEventListener(
                 }
 
 
-                if (
-                    localStorage.getItem(savedKey)
-                    === "yes"
-                ) {
-
-                    window.location.reload();
+                if (!confirmAnswerSave()) {
 
                     return;
 
                 }
 
 
-                if (!confirmAnswerSave()) {
+                if (
+                    localStorage.getItem(savedKey)
+                    === "yes"
+                ) {
+
+                    window.location.reload();
 
                     return;
 
@@ -8173,3 +8194,49 @@ window.addEventListener(
 
     }
 );
+
+/* =========================================================
+   B5：跨分頁學習進度同步
+========================================================= */
+
+window.addEventListener("storage", event => {
+
+    if (
+        !event.key ||
+        !event.key.startsWith("energy_progress_")
+    ) {
+
+        return;
+
+    }
+
+    refreshAllLearningUI();
+
+    document
+        .querySelectorAll(
+            ".complete-phase-btn[data-complete-section]"
+        )
+        .forEach(button => {
+
+            const key =
+                button.dataset.completeSection;
+
+            updateCompletionButton(
+                button,
+                key,
+                isDone(key)
+            );
+
+        });
+
+    const completeCard =
+        document.getElementById("lessonComplete");
+
+    if (completeCard) {
+
+        completeCard.hidden =
+            !isDone("review");
+
+    }
+
+});

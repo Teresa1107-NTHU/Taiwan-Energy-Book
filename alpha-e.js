@@ -964,13 +964,13 @@ const translations = {
             "Step",
 
         footer_title:
-            "Taiwan Energy Interactive E-Book © 2026",
+            "INTERACTIVE CLEAN ENERGY LEARNING SYSTEM © 2026",
 
         footer_desc:
             "This website was developed for educational and academic purposes.",
 
         page_title:
-            "Alpha-E Interactive Learning System | Taiwan Energy Interactive E-Book",
+            "Alpha-E Interactive Learning System | INTERACTIVE CLEAN ENERGY LEARNING SYSTEM",
 
         alpha_panel_alt:
             "Alpha-E control panel",

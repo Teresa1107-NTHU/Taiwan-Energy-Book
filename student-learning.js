@@ -126,6 +126,156 @@ const ENERGY_SUBMIT_URL =
 
 }
 
+/* =========================================================
+   B5：送出前的研究資料完整性檢查
+========================================================= */
+
+function validateResearchAnswers() {
+
+    const groups = [
+
+        {
+            label: "先想一想",
+
+            savedKey:
+                "energy_answer_saved_start",
+
+            answerKeys: [
+
+                "energy_answer_start_q1",
+
+                "energy_answer_start_q2"
+
+            ]
+        },
+
+        ...[
+
+            ["thermal", "火力發電"],
+
+            ["nuclear", "核能發電"],
+
+            ["wind", "風力發電"],
+
+            ["hydro", "水力發電"],
+
+            ["solar", "太陽光電"],
+
+            ["tokamak", "Tokamak"]
+
+        ].map(([key, label]) => ({
+
+            label,
+
+            savedKey:
+                `energy_quiz_saved_${key}_quiz_1`,
+
+            answerKeys: [
+                `energy_quiz_${key}_quiz_1`
+            ]
+
+        })),
+
+        {
+            label: "整理發現",
+
+            savedKey:
+                "energy_answer_saved_discover_reflection",
+
+            answerKeys: [
+                "energy_answer_discover_reflection"
+            ]
+        },
+
+        {
+            label: "Alpha-E Challenge 01",
+
+            savedKey:
+                "energy_answer_saved_alpha_challenge_1",
+
+            answerKeys: [
+
+                "energy_answer_vacuum_predict",
+
+                "energy_answer_vacuum_observe",
+
+                "energy_answer_vacuum_explain"
+
+            ]
+        },
+
+        {
+            label: "Alpha-E Challenge 02",
+
+            savedKey:
+                "energy_answer_saved_alpha_challenge_2",
+
+            answerKeys: [
+
+                "energy_answer_fuel_predict",
+
+                "energy_answer_fuel_observe",
+
+                "energy_answer_fuel_explain"
+
+            ]
+        },
+
+        {
+            label: "最後學習整理",
+
+            savedKey:
+                "energy_answer_saved_review",
+
+            answerKeys: [
+
+                "energy_answer_review_q1",
+
+                "energy_answer_review_q2",
+
+                "energy_answer_review_q3"
+
+            ]
+        }
+
+    ];
+
+
+    const missing = groups.filter(group => {
+
+        const saved =
+            localStorage.getItem(group.savedKey)
+            === "yes";
+
+
+        const answersComplete =
+            group.answerKeys.every(key => {
+
+                const answer =
+                    localStorage.getItem(key);
+
+                return !!(
+                    answer && answer.trim()
+                );
+
+            });
+
+
+        return !saved || !answersComplete;
+
+    }).map(group => group.label);
+
+
+    return {
+
+        ok: missing.length === 0,
+
+        missing
+
+    };
+
+}
+
 async function submitEnergyAnswers(
     participantInfo
 ) {
@@ -164,9 +314,13 @@ function requestSubmissionInfo() {
     // =========================
     const researchId =
         window.prompt(
-            "請輸入你的研究編號："
-        );
 
+            "請輸入研究人員發給你的研究編號。\n\n" +
+
+            "請依照編碼牌上的內容輸入，" +
+            "不要輸入姓名或學號："
+
+        );
 
     /*
      * 按「取消」
@@ -234,6 +388,31 @@ function requestSubmissionInfo() {
 
     }
 
+    const confirmed =
+        window.confirm(
+
+            "請確認你的研究資料：\n\n" +
+
+            "研究編號：" +
+            researchId.trim() +
+            "\n" +
+
+            "生理性別：" +
+            gender +
+            "\n\n" +
+
+            "確認無誤後，按下確定送出。" +
+
+            "\n若需要修改，請按取消。"
+
+        );
+
+
+    if (!confirmed) {
+
+        return null;
+
+    }
 
     return {
 
@@ -4139,15 +4318,139 @@ function refreshAllLearningUI() {
     refreshGates();
 }
 
-function updateCompletionButton(button, key, done) {
-    const defaultLabel = button.dataset.defaultLabel || "完成這一段";
-    button.classList.toggle("done", done);
-    button.textContent = done ? "已完成 ✓" : defaultLabel;
+function updateCompletionButton(
+    button,
+    key,
+    done
+) {
+
+    const defaultLabel =
+        button.dataset.defaultLabel ||
+        "完成這一段";
+
+    button.classList.toggle(
+        "done",
+        done
+    );
+
+    button.textContent = done
+
+        ? (
+            key === "review"
+
+                ? "已送出請求 ✓"
+
+                : "已完成 ✓"
+        )
+
+        : defaultLabel;
+
+
+    /*
+     * 完成後鎖定完成按鈕，
+     * 避免學生意外取消進度。
+     */
+
+    button.disabled = done;
+
 }
 
 /* =========================================================
    完成按鈕：檢查學習條件
 ========================================================= */
+/* =========================================================
+   B5：定位尚未完成的作答區域
+========================================================= */
+
+function scrollToAnswerArea(key) {
+
+    const targetMap = {
+
+        start:
+            "#startSaveBtn",
+
+        discover:
+            "#discoverSaveBtn",
+
+        thermal:
+            '[data-quiz-key="thermal_quiz_1"]',
+
+        nuclear:
+            '[data-quiz-key="nuclear_quiz_1"]',
+
+        wind:
+            '[data-quiz-key="wind_quiz_1"]',
+
+        hydro:
+            '[data-quiz-key="hydro_quiz_1"]',
+
+        solar:
+            '[data-quiz-key="solar_quiz_1"]',
+
+        tokamak:
+            '[data-quiz-key="tokamak_quiz_1"]',
+
+        review:
+            "#reviewSaveBtn"
+
+    };
+
+
+    let selector =
+        targetMap[key];
+
+
+    /* Alpha-E：優先返回尚未儲存的挑戰 */
+
+    if (key === "challenge") {
+
+        const firstSaved =
+            localStorage.getItem(
+                "energy_answer_saved_alpha_challenge_1"
+            ) === "yes";
+
+        selector = firstSaved
+
+            ? "#challenge2SaveBtn"
+
+            : "#challenge1SaveBtn";
+
+    }
+
+
+    if (!selector) return;
+
+
+    const target =
+        document.querySelector(selector);
+
+    if (!target) return;
+
+
+    const section =
+        target.closest(
+            ".alpha-vacuum-challenge, " +
+            ".alpha-fusion-challenge, " +
+            ".mini-quiz-card, " +
+            "section"
+        ) || target;
+
+
+    section.scrollIntoView({
+
+        behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+
+            ? "auto"
+
+            : "smooth",
+
+        block: "start"
+
+    });
+
+}
 
 function getCompletionRequirement(key) {
 
@@ -4772,42 +5075,26 @@ document.addEventListener("DOMContentLoaded", () => {
         updateCompletionButton(button, key, isDone(key));
         button.addEventListener("click", async () => {
 
-    /*
-     * 如果目前已完成，
-     * 再按一次仍允許取消完成。
-     */
-    if (isDone(key)) {
+            /*
+         * B5：已完成的學習單元
+         * 不再允許學生取消完成。
+         */
 
-        setDone(
-            key,
-            false
-        );
+            if (isDone(key)) {
 
-        updateCompletionButton(
-            button,
-            key,
-            false
-        );
+                updateCompletionButton(
 
+                    button,
 
-        if (key === "review") {
+                    key,
 
-            const completeCard =
-                document.getElementById(
-                    "lessonComplete"
+                    true
+
                 );
 
-            if (completeCard) {
-                completeCard.hidden = true;
+                return;
+
             }
-        }
-
-
-        refreshAllLearningUI();
-
-        return;
-    }
-
 
     /*
      * 尚未完成：
@@ -4816,15 +5103,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const requirement =
         getCompletionRequirement(key);
 
+            if (!requirement.ok) {
 
-    if (!requirement.ok) {
+                showLearningToast(
 
-        showLearningToast(
-            requirement.message
-        );
+                    requirement.message
 
-        return;
-    }
+                );
+
+                scrollToAnswerArea(key);
+
+                return;
+
+            }
 
     /*
  * 最後整理頁：
@@ -4832,6 +5123,26 @@ document.addEventListener("DOMContentLoaded", () => {
  */
 if (key === "review") {
 
+    const validation =
+        validateResearchAnswers();
+
+
+    if (!validation.ok) {
+
+        window.alert(
+
+            "以下學習區域尚未完成正式儲存：\n\n" +
+
+            validation.missing.join("\n") +
+
+            "\n\n請返回相關單元確認答案，" +
+            "若無法處理，請通知研究人員。"
+
+        );
+
+        return;
+
+    }
     /*
      * 最後真正送出前，
      * 先要求輸入學號與性別。
@@ -4860,12 +5171,14 @@ if (key === "review") {
 
 
         await submitEnergyAnswers(
-    participantInfo
-);
+            participantInfo
+        );
 
-showLearningToast(
-    "答案已成功送出 ✓"
-);
+        showLearningToast(
+
+            "已完成資料送出請求，請由研究人員確認收件。"
+
+        );
 
 
     } catch (error) {
@@ -4877,7 +5190,7 @@ showLearningToast(
 
 
         showLearningToast(
-            "答案送出失敗，請檢查網路後再試一次"
+            "未能確認資料送出狀態，請通知研究人員。"
         );
 
 
@@ -4929,35 +5242,211 @@ showLearningToast(
 
 
     refreshAllLearningUI();
+            const completionMessages = {
 
+                start:
+                    "已完成先想一想，可以開始探索發電方式。",
+
+                thermal:
+                    "火力發電已完成，可以進入核能發電。",
+
+                nuclear:
+                    "核能發電已完成，可以進入風力發電。",
+
+                wind:
+                    "風力發電已完成，可以進入水力發電。",
+
+                hydro:
+                    "水力發電已完成，可以進入太陽光電。",
+
+                solar:
+                    "太陽光電已完成，可以返回首頁整理發現。",
+
+                discover:
+                    "能源整合已完成，可以進入新興能源探索。",
+
+                tokamak:
+                    "Tokamak 已完成，可以進入 Alpha-E 挑戰。",
+
+                challenge:
+                    "Alpha-E 挑戰已完成，可以進入最後學習整理。"
+
+            };
+
+
+            if (key !== "review" &&
+                completionMessages[key]) {
+
+                showLearningToast(
+
+                    completionMessages[key]
+
+                );
+
+            }
 });
     });
 
     const completeCard = document.getElementById("lessonComplete");
     if (completeCard) completeCard.hidden = !isDone("review");
 
-    document.querySelectorAll("textarea[data-save], input[data-save]").forEach(field => {
-        const saveName = field.dataset.save;
-        if (!saveName) return;
-        const key = `energy_answer_${saveName}`;
-        const saved = localStorage.getItem(key);
-        if (saved !== null) field.value = saved;
-        const save = () => localStorage.setItem(key, field.value);
-        field.addEventListener("input", save);
-        field.addEventListener("change", save);
-    });
+    document
+        .querySelectorAll(
+            "textarea[data-save], input[data-save]"
+        )
+        .forEach(field => {
 
-    document.querySelectorAll("[data-radio-group]").forEach(group => {
-        const groupName = group.dataset.radioGroup;
-        if (!groupName) return;
-        const key = `energy_answer_${groupName}`;
-        const radios = group.querySelectorAll('input[type="radio"]');
-        const saved = localStorage.getItem(key);
-        if (saved !== null) radios.forEach(radio => radio.checked = radio.value === saved);
-        radios.forEach(radio => radio.addEventListener("change", () => {
-            if (radio.checked) localStorage.setItem(key, radio.value);
-        }));
-    });
+            const saveName =
+                field.dataset.save;
+
+            if (!saveName) return;
+
+
+            const key =
+                `energy_answer_${saveName}`;
+
+
+            const saved =
+                localStorage.getItem(key);
+
+
+            if (saved !== null) {
+
+                field.value = saved;
+
+            }
+
+
+            const save = () => {
+
+                const savedKey =
+                    getAnswerSavedKey(saveName);
+
+
+                if (
+
+                    savedKey &&
+
+                    localStorage.getItem(savedKey)
+                    === "yes"
+
+                ) {
+
+                    return;
+
+                }
+
+
+                localStorage.setItem(
+
+                    key,
+
+                    field.value
+
+                );
+
+            };
+
+
+            field.addEventListener(
+
+                "input",
+
+                save
+
+            );
+
+            field.addEventListener(
+
+                "change",
+
+                save
+
+            );
+
+        });
+
+    document
+        .querySelectorAll("[data-radio-group]")
+        .forEach(group => {
+
+            const groupName =
+                group.dataset.radioGroup;
+
+            if (!groupName) return;
+
+
+            const key =
+                `energy_answer_${groupName}`;
+
+
+            const radios =
+                group.querySelectorAll(
+                    'input[type="radio"]'
+                );
+
+
+            const saved =
+                localStorage.getItem(key);
+
+
+            if (saved !== null) {
+
+                radios.forEach(radio => {
+
+                    radio.checked =
+                        radio.value === saved;
+
+                });
+
+            }
+
+
+            radios.forEach(radio => {
+
+                radio.addEventListener(
+
+                    "change",
+
+                    () => {
+
+                        const savedKey =
+                            getAnswerSavedKey(groupName);
+
+
+                        if (
+
+                            savedKey &&
+
+                            localStorage.getItem(savedKey)
+                            === "yes"
+
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        if (radio.checked) {
+
+                            localStorage.setItem(
+
+                                key,
+
+                                radio.value
+
+                            );
+
+                        }
+
+                    }
+
+                );
+
+            });
+
+        });
 
     refreshAllLearningUI();
 
@@ -5205,8 +5694,7 @@ function refreshHomeRoute() {
 }
 
 /* =========================================================
-   各能源模組共用：小試身手
-   每題只有一次正式作答機會
+   B5：小試身手作答、暫存與正式鎖定
 ========================================================= */
 
 function initMiniQuizzes() {
@@ -5215,18 +5703,27 @@ function initMiniQuizzes() {
         .querySelectorAll("[data-mini-quiz]")
         .forEach(card => {
 
+            /* 避免同一張卡片重複初始化 */
+
+            if (card.dataset.b5Initialized === "yes") {
+
+                return;
+
+            }
+
             const quizKey =
                 card.dataset.quizKey;
 
-            if (!quizKey) {
-                return;
-            }
+            if (!quizKey) return;
 
 
-            const radios =
+            const radios = Array.from(
+
                 card.querySelectorAll(
                     `input[name="${quizKey}"]`
-                );
+                )
+
+            );
 
             const saveBtn =
                 card.querySelector(
@@ -5238,206 +5735,286 @@ function initMiniQuizzes() {
                     ".quiz-save-status"
                 );
 
+            if (!radios.length || !saveBtn || !status) {
 
-            /* =============================================
-               檢查這一題是否已正式儲存
-            ============================================= */
+                return;
 
-            const savedAnswer =
-                localStorage.getItem(
-                    `energy_quiz_${quizKey}`
+            }
+
+            card.dataset.b5Initialized = "yes";
+
+
+            /* 保留原本的資料儲存欄位 */
+
+            const answerKey =
+                `energy_quiz_${quizKey}`;
+
+            const savedKey =
+                `energy_quiz_saved_${quizKey}`;
+
+            const draftKey =
+                `energy_quiz_draft_${quizKey}`;
+
+
+            function getSelected() {
+
+                return radios.find(
+                    radio => radio.checked
                 );
 
-            const answerSaved =
-                localStorage.getItem(
-                    `energy_quiz_saved_${quizKey}`
-                ) === "yes";
+            }
 
 
-            /* =============================================
-               已經作答並儲存
-               → 還原答案
-               → 整題鎖定
-            ============================================= */
+            /* 更新目前的作答提示 */
 
-            if (
-                savedAnswer &&
-                answerSaved
-            ) {
+            function updateQuizHint() {
 
-                const savedRadio =
-                    card.querySelector(
-                        `input[name="${quizKey}"][value="${savedAnswer}"]`
+                const saved =
+                    localStorage.getItem(savedKey)
+                    === "yes";
+
+                const selected =
+                    getSelected();
+
+                updateAnswerProgress(
+
+                    status,
+
+                    saveBtn,
+
+                    [
+                        {
+                            label: "小試身手",
+
+                            done: !!selected
+                        }
+                    ],
+
+                    saved
+
+                );
+
+            }
+
+
+            /* 還原正式答案並鎖定 */
+
+            function restoreLockedQuiz() {
+
+                const savedAnswer =
+                    localStorage.getItem(answerKey);
+
+                const saved =
+                    localStorage.getItem(savedKey)
+                    === "yes";
+
+                const validAnswer =
+                    radios.some(
+                        radio => radio.value === savedAnswer
                     );
 
-                if (savedRadio) {
-                    savedRadio.checked = true;
+                if (!saved || !validAnswer) {
+
+                    return false;
+
                 }
 
 
-                /*
-                 * 鎖定所有選項
-                 */
-                radios.forEach(
-                    radio => {
-                        radio.disabled = true;
-                    }
+                radios.forEach(radio => {
+
+                    radio.checked =
+                        radio.value === savedAnswer;
+
+                });
+
+
+                lockAnswerFields(
+
+                    radios,
+
+                    saveBtn,
+
+                    status
+
                 );
 
-
-                /*
-                 * 鎖定儲存按鈕
-                 */
-                if (saveBtn) {
-
-                    saveBtn.disabled = true;
-
-                    saveBtn.textContent =
-                        "答案已鎖定";
-                }
-
-
-                /*
-                 * 顯示狀態
-                 */
-                if (status) {
-
-                    status.textContent =
-                        "答案已儲存並鎖定 ✓";
-                }
-
-
-                /*
-                 * 增加鎖定樣式
-                 */
                 card.classList.add(
                     "quiz-locked"
                 );
 
+                return true;
 
-                /*
-                 * 已經完成，
-                 * 不需要再綁儲存事件。
-                 */
+            }
+
+
+            /* 初始化：優先還原正式答案 */
+
+            if (restoreLockedQuiz()) {
+
                 return;
+
             }
 
 
-            /* =============================================
-               尚未正式儲存
-            ============================================= */
+            /* 尚未正式儲存時，還原暫存答案 */
 
-            if (status) {
+            const draft =
+                localStorage.getItem(draftKey);
 
-                status.textContent =
-                    "請確認答案後再儲存";
+            if (draft !== null) {
+
+                radios.forEach(radio => {
+
+                    radio.checked =
+                        radio.value === draft;
+
+                });
+
             }
 
 
-            /* =============================================
-               儲存答案
-            ============================================= */
+            /* 學生選擇答案 */
 
-            if (saveBtn) {
+            radios.forEach(radio => {
 
-                saveBtn.addEventListener(
-                    "click",
+                radio.addEventListener(
+                    "change",
                     () => {
 
                         /*
-                         * 再檢查一次，
-                         * 防止重複儲存。
+                         * 如果其他分頁已正式儲存，
+                         * 不允許目前分頁再修改答案。
                          */
-                        const alreadySaved =
-                            localStorage.getItem(
-                                `energy_quiz_saved_${quizKey}`
-                            ) === "yes";
 
-
-                        if (alreadySaved) {
-
-                            if (status) {
-
-                                status.textContent =
-                                    "答案已儲存並鎖定 ✓";
-                            }
+                        if (restoreLockedQuiz()) {
 
                             return;
+
                         }
 
 
                         const selected =
-                            card.querySelector(
-                                `input[name="${quizKey}"]:checked`
+                            getSelected();
+
+                        if (selected) {
+
+                            localStorage.setItem(
+
+                                draftKey,
+
+                                selected.value
+
                             );
 
-
-                        /*
-                         * 沒有選答案
-                         */
-                        if (!selected) {
-
-                            if (status) {
-
-                                status.textContent =
-                                    "請先選擇一個答案";
-                            }
-
-                            return;
                         }
 
+                        updateQuizHint();
 
-                        /*
-                         * 儲存正式答案
-                         */
-                        localStorage.setItem(
-                            `energy_quiz_${quizKey}`,
-                            selected.value
-                        );
-
-
-                        /*
-                         * 標記：
-                         * 這題已正式提交
-                         */
-                        localStorage.setItem(
-                            `energy_quiz_saved_${quizKey}`,
-                            "yes"
-                        );
-
-
-                        /* =================================
-                           儲存後立即鎖定
-                        ================================= */
-
-                        radios.forEach(
-                            radio => {
-                                radio.disabled = true;
-                            }
-                        );
-
-
-                        saveBtn.disabled = true;
-
-                        saveBtn.textContent =
-                            "答案已鎖定";
-
-
-                        card.classList.add(
-                            "quiz-locked"
-                        );
-
-
-                        if (status) {
-
-                            status.textContent =
-                                "答案已儲存並鎖定 ✓";
-                        }
                     }
                 );
-            }
+
+            });
+
+
+            /* 正式儲存 */
+
+            saveBtn.addEventListener(
+                "click",
+                () => {
+
+                    if (restoreLockedQuiz()) {
+
+                        return;
+
+                    }
+
+                    const selected =
+                        getSelected();
+
+                    if (!selected) {
+
+                        updateQuizHint();
+
+                        return;
+
+                    }
+
+
+                    try {
+
+                        localStorage.setItem(
+
+                            answerKey,
+
+                            selected.value
+
+                        );
+
+                        localStorage.setItem(
+
+                            savedKey,
+
+                            "yes"
+
+                        );
+
+                        localStorage.removeItem(
+                            draftKey
+                        );
+
+                    } catch (error) {
+
+                        console.error(
+                            "小試身手儲存失敗：",
+                            error
+                        );
+
+                        status.textContent =
+                            "答案儲存失敗，請通知老師或研究人員。";
+
+                        return;
+
+                    }
+
+
+                    restoreLockedQuiz();
+
+                    refreshAllLearningUI();
+
+                }
+            );
+
+
+            /* 其他分頁正式儲存時，同步鎖定 */
+
+            window.addEventListener(
+                "storage",
+                event => {
+
+                    if (
+
+                        event.key === savedKey ||
+
+                        event.key === answerKey
+
+                    ) {
+
+                        if (!restoreLockedQuiz()) {
+
+                            updateQuizHint();
+
+                        }
+
+                    }
+
+                }
+            );
+
+
+            updateQuizHint();
 
         });
+
 }
 
 document.addEventListener(
@@ -5446,22 +6023,31 @@ document.addEventListener(
 );
 
 /* =========================================================
-   能源整合比較：儲存答案後才可完成
+   B5：能源整合比較作答與儲存
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     const textarea =
-        document.getElementById("discoverReflection");
+        document.getElementById(
+            "discoverReflection"
+        );
 
     const saveBtn =
-        document.getElementById("discoverSaveBtn");
+        document.getElementById(
+            "discoverSaveBtn"
+        );
 
     const status =
-        document.getElementById("discoverAnswerStatus");
+        document.getElementById(
+            "discoverAnswerStatus"
+        );
 
     const completeBtn =
-        document.getElementById("discoverCompleteBtn");
+        document.getElementById(
+            "discoverCompleteBtn"
+        );
+
 
     if (
         !textarea ||
@@ -5478,91 +6064,273 @@ document.addEventListener("DOMContentLoaded", () => {
         "energy_answer_saved_discover_reflection";
 
 
-    // =========================
-    // 還原之前的答案
-    // =========================
+    /* 還原暫存答案 */
 
     const savedAnswer =
         localStorage.getItem(answerKey);
 
     if (savedAnswer !== null) {
+
         textarea.value = savedAnswer;
+
     }
 
-    // =========================
-    // 載入時顯示狀態
-    // =========================
+
+    /* 更新目前作答狀態 */
+
+    function updateDiscoverHint() {
+
+        const saved =
+            localStorage.getItem(savedKey)
+            === "yes";
+
+        updateAnswerProgress(
+
+            status,
+
+            saveBtn,
+
+            [
+                {
+                    label: "整理發現",
+
+                    done: textarea.value.trim().length > 0
+                }
+            ],
+
+            saved
+
+        );
+
+    }
+
+
+    /* 已正式儲存時，立即鎖定 */
 
     if (
-        localStorage.getItem(
-            savedKey
-        ) === "yes" &&
-        textarea.value.trim().length > 0
+        localStorage.getItem(savedKey) === "yes" &&
+        textarea.value.trim()
     ) {
 
         lockAnswerFields(
+
             [textarea],
+
             saveBtn,
+
             status
+
         );
+
+    } else {
+
+        updateDiscoverHint();
+
     }
 
-    // =========================
-    // 學生修改文字後
-    // 視為需要重新儲存
-    // =========================
+
+    /* 輸入文字時自動暫存 */
+
     textarea.addEventListener(
         "input",
         () => {
 
-            /*
-             * 尚未正式儲存前，
-             * 可暫存目前輸入內容。
-             */
+            if (
+                localStorage.getItem(savedKey)
+                === "yes"
+            ) {
+
+                window.location.reload();
+
+                return;
+
+            }
+
+
             localStorage.setItem(
+
                 answerKey,
+
                 textarea.value
+
             );
+
+            updateDiscoverHint();
+
         }
     );
 
-    // =========================
-    // 儲存答案
-    // =========================
-    saveBtn.addEventListener("click", () => {
 
-        const answer =
-            textarea.value.trim();
+    /* 正式儲存 */
 
-        if (!answer) {
+    saveBtn.addEventListener(
+        "click",
+        () => {
 
-    status.textContent =
-        "請先輸入你的想法";
+            if (
+                localStorage.getItem(savedKey)
+                === "yes"
+            ) {
 
-    return;
-}
+                window.location.reload();
 
-        localStorage.setItem(
-            answerKey,
-            textarea.value
-        );
+                return;
 
-        localStorage.setItem(
-            savedKey,
-            "yes"
-        );
+            }
 
-        lockAnswerFields(
-            [textarea],
-            saveBtn,
-            status
-        );
-    });
+
+            if (!textarea.value.trim()) {
+
+                updateDiscoverHint();
+
+                return;
+
+            }
+
+
+            localStorage.setItem(
+
+                answerKey,
+
+                textarea.value
+
+            );
+
+            localStorage.setItem(
+
+                savedKey,
+
+                "yes"
+
+            );
+
+
+            lockAnswerFields(
+
+                [textarea],
+
+                saveBtn,
+
+                status
+
+            );
+
+        }
+    );
+
 });
 
 /* =========================================================
    共用：正式儲存後鎖定作答區
 ========================================================= */
+/* =========================================================
+   B5：共用作答進度與儲存提示
+========================================================= */
+
+function updateAnswerProgress(
+    status,
+    saveBtn,
+    answers,
+    saved = false
+) {
+
+    if (!status || !saveBtn) return;
+
+    const total = answers.length;
+
+    const answered = answers.filter(
+        item => item.done
+    ).length;
+
+    const missing = answers
+        .filter(item => !item.done)
+        .map(item => item.label);
+
+    const complete =
+        answered === total;
+
+
+    status.setAttribute(
+        "role",
+        "status"
+    );
+
+    status.setAttribute(
+        "aria-live",
+        "polite"
+    );
+
+
+    status.classList.toggle(
+        "pending",
+        !saved
+    );
+
+    status.classList.toggle(
+        "answer-status-saved",
+        saved && complete
+    );
+
+    status.classList.toggle(
+        "answer-status-ready",
+        !saved && complete
+    );
+
+    status.classList.toggle(
+        "answer-status-incomplete",
+        !complete
+    );
+
+
+    /* 已正式儲存 */
+
+    if (saved && complete) {
+
+        status.textContent =
+            `已完成 ${answered} / ${total} 題，答案已儲存並鎖定 ✓`;
+
+        saveBtn.disabled = true;
+
+        return;
+
+    }
+
+
+    /* 已全部回答，但尚未正式儲存 */
+
+    if (complete) {
+
+        status.textContent =
+            `已完成 ${answered} / ${total} 題，請確認答案後儲存。`;
+
+        saveBtn.disabled = false;
+
+        return;
+
+    }
+
+
+    /* 尚有題目未回答 */
+
+    status.textContent =
+        `已完成 ${answered} / ${total} 題，尚未回答：${missing.join("、")}`;
+
+    saveBtn.disabled = true;
+
+}
+
+
+/* 正式儲存前的共用確認 */
+
+function confirmAnswerSave() {
+
+    return window.confirm(
+        "請確認目前的答案。\n\n" +
+        "正式儲存後，答案將被鎖定，無法再次修改。\n\n" +
+        "確定要儲存嗎？"
+    );
+
+}
 
 function lockAnswerFields(
     fields,
@@ -5572,24 +6340,48 @@ function lockAnswerFields(
 ) {
 
     fields.forEach(field => {
+
         if (field) {
+
             field.disabled = true;
+
         }
+
     });
 
+
     if (saveBtn) {
+
         saveBtn.disabled = true;
-        saveBtn.textContent = buttonText;
+
+        saveBtn.textContent =
+            buttonText;
+
     }
+
 
     if (status) {
+
         status.textContent =
-            "答案已儲存並鎖定 ✓";
+            "答案已儲存於此瀏覽器，並已鎖定 ✓";
 
         status.classList.remove(
-            "pending"
+            "pending",
+            "answer-status-ready",
+            "answer-status-incomplete"
         );
+
+        status.classList.add(
+            "answer-status-saved"
+        );
+
+        status.setAttribute(
+            "role",
+            "status"
+        );
+
     }
+
 }
 
 /* =========================================================
@@ -5675,40 +6467,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function updateStartAnswerHint() {
 
-    const answersSaved =
-        localStorage.getItem(savedKey) === "yes";
+        const answersSaved =
+            localStorage.getItem(savedKey)
+            === "yes";
 
-    const complete =
-        hasCompleteAnswers();
+        updateAnswerProgress(
 
+            status,
 
-    if (answersSaved && complete) {
+            saveBtn,
 
-        status.textContent =
-            "答案已儲存 ✓";
+            [
+                {
+                    label: "問題 1",
 
-        status.classList.remove("pending");
+                    done: !!getSelectedRadio()
+                },
 
-        return;
-    }
+                {
+                    label: "問題 2",
 
+                    done: textarea.value.trim().length > 0
+                }
+            ],
 
-    status.classList.add("pending");
+            answersSaved
 
-
-    if (complete) {
-
-        status.textContent =
-            '已完成作答，請按「儲存答案」';
-
-    } else {
-
-        status.textContent =
-            '請先完成兩個問題，再按「儲存答案」';
+        );
 
     }
-
-}
 
     // =========================
     // 載入時還原「已儲存」狀態
@@ -5789,6 +6576,24 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
+        /* B5：防止重複正式儲存 */
+
+        if (localStorage.getItem(savedKey) === "yes") {
+
+            window.location.reload();
+
+            return;
+
+        }
+
+
+        /* B5：正式儲存確認 */
+
+        if (!confirmAnswerSave()) {
+
+            return;
+
+        }
 
         localStorage.setItem(
             radioKey,
@@ -6115,7 +6920,6 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================================
     // CHALLENGE 01 顯示狀態
     // =========================================
-
     function updateChallenge1Hint() {
 
         const saved =
@@ -6123,18 +6927,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 challenge1SavedKey
             ) === "yes";
 
+        const answers =
+            getChallenge1Answers();
+
+
+        /* 已正式儲存 */
 
         if (saved && challenge1Complete()) {
 
             lockAnswerFields(
 
                 challenge1Fields,
+
                 challenge1SaveBtn,
+
                 challenge1Status,
 
                 "CHALLENGE 01 已鎖定"
 
             );
+
+
             if (challenge1Review) {
 
                 challenge1Review.hidden = false;
@@ -6144,8 +6957,11 @@ document.addEventListener("DOMContentLoaded", () => {
             updateAlphaQuickReview();
 
             return;
+
         }
 
+
+        /* 尚未儲存：隱藏概念整理 */
 
         if (challenge1Review) {
 
@@ -6154,29 +6970,46 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        challenge1Status.classList.add(
-            "pending"
+        /* 更新作答進度 */
+
+        updateAnswerProgress(
+
+            challenge1Status,
+
+            challenge1SaveBtn,
+
+            [
+                {
+                    label: "STEP 1 預測",
+
+                    done: !!answers.predict
+                },
+
+                {
+                    label: "STEP 2 觀察",
+
+                    done: !!answers.observe
+                },
+
+                {
+                    label: "STEP 3 解釋",
+
+                    done: !!answers.explain
+                }
+            ],
+
+            false
+
         );
 
 
-        if (challenge1Complete()) {
-
-            challenge1Status.textContent =
-                "已完成三個步驟，請按「儲存答案」";
-
-        } else {
-
-            challenge1Status.textContent =
-                "請先完成三個步驟的回答";
-
-        }
         updateAlphaQuickReview();
+
     }
 
     // =========================================
     // CHALLENGE 02 顯示狀態
     // =========================================
-
     function updateChallenge2Hint() {
 
         const saved =
@@ -6184,13 +7017,20 @@ document.addEventListener("DOMContentLoaded", () => {
                 challenge2SavedKey
             ) === "yes";
 
+        const answers =
+            getChallenge2Answers();
+
+
+        /* 已正式儲存 */
 
         if (saved && challenge2Complete()) {
 
             lockAnswerFields(
 
                 challenge2Fields,
+
                 challenge2SaveBtn,
+
                 challenge2Status,
 
                 "CHALLENGE 02 已鎖定"
@@ -6198,12 +7038,9 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-            // 顯示挑戰後整理
-
             if (challenge2Review) {
 
-                challenge2Review.hidden =
-                    false;
+                challenge2Review.hidden = false;
 
             }
 
@@ -6215,32 +7052,46 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
 
-        // 尚未儲存前隱藏整理
+        /* 尚未儲存：隱藏概念整理 */
 
         if (challenge2Review) {
 
-            challenge2Review.hidden =
-                true;
+            challenge2Review.hidden = true;
 
         }
 
 
-        challenge2Status.classList.add(
-            "pending"
+        /* 更新作答進度 */
+
+        updateAnswerProgress(
+
+            challenge2Status,
+
+            challenge2SaveBtn,
+
+            [
+                {
+                    label: "STEP 1 預測",
+
+                    done: !!answers.predict
+                },
+
+                {
+                    label: "STEP 2 觀察",
+
+                    done: !!answers.observe
+                },
+
+                {
+                    label: "STEP 3 解釋",
+
+                    done: !!answers.explain
+                }
+            ],
+
+            false
+
         );
-
-
-        if (challenge2Complete()) {
-
-            challenge2Status.textContent =
-                "已完成三個步驟，請按「儲存答案」";
-
-        } else {
-
-            challenge2Status.textContent =
-                "請先完成三個步驟的回答";
-
-        }
 
 
         updateAlphaQuickReview();
@@ -6325,6 +7176,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
+            if (!confirmAnswerSave()) {
+
+                return;
+
+            }
 
             const answers =
                 getChallenge1Answers();
@@ -6420,6 +7276,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             }
 
+            if (!confirmAnswerSave()) {
+
+                return;
+
+            }
 
             const answers =
                 getChallenge2Answers();
@@ -6593,22 +7454,42 @@ document.addEventListener(
          */
         function updateReviewHint() {
 
-            status.classList.add(
-                "pending"
+            const saved =
+                localStorage.getItem(savedKey)
+                === "yes";
+
+
+            updateAnswerProgress(
+
+                status,
+
+                saveBtn,
+
+                [
+                    {
+                        label: "問題 1：能量來源",
+
+                        done: q1.value.trim().length > 0
+                    },
+
+                    {
+                        label: "問題 2：能量轉換",
+
+                        done: q2.value.trim().length > 0
+                    },
+
+                    {
+                        label: "問題 3：核融合與發電",
+
+                        done: q3.value.trim().length > 0
+                    }
+                ],
+
+                saved
+
             );
 
-            if (allAnswered()) {
-
-                status.textContent =
-                    "已完成作答，請確認內容後按「儲存三題答案」";
-
-            } else {
-
-                status.textContent =
-                    "請先完成三個問題";
-            }
         }
-
 
         /*
          * 儲存前仍可自由修改。
@@ -6628,46 +7509,94 @@ document.addEventListener(
          * 正式儲存。
          */
         saveBtn.addEventListener(
+
             "click",
+
             () => {
 
                 if (!allAnswered()) {
 
-                    status.textContent =
-                        "請先完成三個問題再儲存";
-
-                    status.classList.add(
-                        "pending"
-                    );
+                    updateReviewHint();
 
                     return;
+
+                }
+
+
+                if (
+                    localStorage.getItem(savedKey)
+                    === "yes"
+                ) {
+
+                    window.location.reload();
+
+                    return;
+
+                }
+
+
+                if (!confirmAnswerSave()) {
+
+                    return;
+
                 }
 
 
                 /*
-                 * data-save 已將文字內容
-                 * 存進 localStorage。
-                 * 這裡只標記這三題已正式提交。
+                 * 再次寫入三題，
+                 * 確保正式儲存的內容
+                 * 是目前畫面上的答案。
                  */
+
                 localStorage.setItem(
-                    savedKey,
-                    "yes"
+
+                    "energy_answer_review_q1",
+
+                    q1.value
+
+                );
+
+                localStorage.setItem(
+
+                    "energy_answer_review_q2",
+
+                    q2.value
+
+                );
+
+                localStorage.setItem(
+
+                    "energy_answer_review_q3",
+
+                    q3.value
+
                 );
 
 
-                /*
-                 * 三題立即鎖定。
-                 */
+                localStorage.setItem(
+
+                    savedKey,
+
+                    "yes"
+
+                );
+
+
                 lockAnswerFields(
+
                     reviewFields,
+
                     saveBtn,
+
                     status,
+
                     "三題答案已鎖定"
+
                 );
 
             }
-        );
 
+        );
 
         /*
          * 第一次進入頁面的提示。
@@ -7003,6 +7932,244 @@ document.addEventListener(
                 );
             }
         );
+
+    }
+);
+
+/* =========================================================
+   B5：各作答欄位對應的正式儲存標記
+========================================================= */
+
+function getAnswerSavedKey(answerName) {
+
+    const answerGroups = {
+
+        start_q1:
+            "energy_answer_saved_start",
+
+        start_q2:
+            "energy_answer_saved_start",
+
+        discover_reflection:
+            "energy_answer_saved_discover_reflection",
+
+        vacuum_predict:
+            "energy_answer_saved_alpha_challenge_1",
+
+        vacuum_observe:
+            "energy_answer_saved_alpha_challenge_1",
+
+        vacuum_explain:
+            "energy_answer_saved_alpha_challenge_1",
+
+        fuel_predict:
+            "energy_answer_saved_alpha_challenge_2",
+
+        fuel_observe:
+            "energy_answer_saved_alpha_challenge_2",
+
+        fuel_explain:
+            "energy_answer_saved_alpha_challenge_2",
+
+        review_q1:
+            "energy_answer_saved_review",
+
+        review_q2:
+            "energy_answer_saved_review",
+
+        review_q3:
+            "energy_answer_saved_review"
+
+    };
+
+
+    return answerGroups[answerName] || null;
+
+}
+
+/* =========================================================
+   B5：保護已正式儲存的答案
+========================================================= */
+
+function protectLockedAnswer(event) {
+
+    const field =
+        event.target;
+
+    if (!(field instanceof Element)) {
+
+        return;
+
+    }
+
+
+    const group =
+        field.closest("[data-radio-group]");
+
+
+    const answerName =
+
+        field.dataset.save ||
+
+        group?.dataset.radioGroup ||
+
+        "";
+
+
+    const savedKey =
+        getAnswerSavedKey(answerName);
+
+
+    let alreadySaved = false;
+
+
+    if (savedKey) {
+
+        alreadySaved =
+            localStorage.getItem(savedKey)
+            === "yes";
+
+    }
+
+
+    /* 六道小試身手 */
+
+    const quiz =
+        field.closest("[data-mini-quiz]");
+
+    if (quiz && quiz.dataset.quizKey) {
+
+        alreadySaved =
+
+            localStorage.getItem(
+
+                `energy_quiz_saved_${quiz.dataset.quizKey}`
+
+            ) === "yes";
+
+    }
+
+
+    if (!alreadySaved) {
+
+        return;
+
+    }
+
+
+    /*
+     * 攔截舊分頁產生的輸入事件，
+     * 避免後續的暫存事件覆蓋正式答案。
+     */
+
+    event.preventDefault();
+
+    event.stopImmediatePropagation();
+
+    window.location.reload();
+
+}
+
+
+/*
+ * 使用捕獲階段，
+ * 在原本的欄位暫存事件執行前檢查。
+ */
+
+document.addEventListener(
+
+    "beforeinput",
+
+    protectLockedAnswer,
+
+    true
+
+);
+
+document.addEventListener(
+
+    "input",
+
+    protectLockedAnswer,
+
+    true
+
+);
+
+document.addEventListener(
+
+    "change",
+
+    protectLockedAnswer,
+
+    true
+
+);
+
+/* =========================================================
+   B5：其他分頁完成儲存時同步畫面
+========================================================= */
+
+window.addEventListener(
+    "storage",
+    event => {
+
+        if (!event.key) return;
+
+
+        const isAnswerSaved =
+
+            event.key.startsWith(
+                "energy_answer_saved_"
+            ) ||
+
+            event.key.startsWith(
+                "energy_quiz_saved_"
+            );
+
+
+        if (!isAnswerSaved ||
+            event.newValue !== "yes") {
+
+            return;
+
+        }
+
+
+        /*
+         * 只在目前頁面也包含該組作答欄位時，
+         * 才重新載入。
+         */
+
+        const fields =
+            document.querySelectorAll(
+
+                "[data-save], " +
+                "[data-radio-group]"
+
+            );
+
+
+        const containsGroup =
+            Array.from(fields).some(field => {
+
+                const name =
+
+                    field.dataset.save ||
+
+                    field.dataset.radioGroup;
+
+                return getAnswerSavedKey(name)
+                    === event.key;
+
+            });
+
+
+        if (containsGroup) {
+
+            window.location.reload();
+
+        }
 
     }
 );

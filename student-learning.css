@@ -8892,3 +8892,158 @@ textarea[data-save="fuel_explain"] {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   B5：作答進度、正式儲存與完成狀態
+========================================================= */
+
+
+/* =========================
+   作答狀態提示
+========================= */
+
+.quiz-save-status {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    font-size: .9rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+    /* 尚未完成作答 */
+
+    .quiz-save-status.answer-status-incomplete {
+        color: #64748b;
+        background: #f1f5f9;
+        padding: 7px 11px;
+        border-radius: 7px;
+    }
+
+
+    /* 已完成作答，等待儲存 */
+
+    .quiz-save-status.answer-status-ready {
+        color: #386579;
+        background: #eef6f9;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-weight: 600;
+    }
+
+
+    /* 已正式儲存並鎖定 */
+
+    .quiz-save-status.answer-status-saved {
+        color: #39734d;
+        background: #eaf5ee;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-weight: 700;
+    }
+
+
+/* =========================
+   儲存按鈕狀態
+========================= */
+
+.quiz-save-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* 已鎖定的小試身手 */
+
+.quiz-locked .quiz-save-btn:disabled {
+    opacity: 1;
+    background: #e4eee8;
+    color: #39734d;
+    border-color: #cedfd4;
+}
+
+
+/* =========================
+   完成學習按鈕
+========================= */
+
+.complete-phase-btn.done:disabled {
+    opacity: 1;
+    cursor: default;
+    background: #e4f0e8;
+    color: #39734d;
+    border-color: #c8dfd0;
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* =========================
+   自動定位作答區時的上方間距
+========================= */
+
+.mini-quiz-card,
+.alpha-vacuum-challenge,
+.alpha-fusion-challenge,
+#start,
+#discover {
+    scroll-margin-top: 95px;
+}
+
+
+/* =========================
+   最終資料送出提示
+========================= */
+
+.final-submit-notice {
+    margin: 20px auto 0;
+    padding: 16px 18px;
+    max-width: 620px;
+    border: 1px solid #cfe0d5;
+    border-radius: 10px;
+    background: #f0f7f2;
+    color: #334155;
+    text-align: left;
+}
+
+    .final-submit-notice > strong {
+        display: block;
+        margin-bottom: 8px;
+        color: #39734d;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .final-submit-notice p {
+        margin: 6px 0 0;
+        color: #475569;
+        font-size: .93rem;
+        line-height: 1.75;
+    }
+
+
+/* =========================
+   平板及手機
+========================= */
+
+@media (max-width: 760px) {
+
+    .mini-quiz-actions,
+    .challenge-save-actions,
+    .start-answer-actions,
+    .discover-answer-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .quiz-save-status {
+        font-size: .85rem;
+    }
+
+    .final-submit-notice {
+        padding: 13px 14px;
+    }
+}

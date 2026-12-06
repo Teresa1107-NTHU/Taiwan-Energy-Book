@@ -471,13 +471,13 @@ const translations = {
             "步驟",
 
         footer_title:
-            "臺灣能源互動電子書 © 2026",
+            "互動式潔淨能源教學系統 © 2026",
 
         footer_desc:
             "本網站為教育與學術用途開發。",
 
         page_title:
-            "Alpha-E 互動教學系統｜臺灣能源互動電子書",
+            "Alpha-E 互動教學系統｜互動式潔淨能源教學系統",
 
         alpha_panel_alt:
             "Alpha-E 操作面板底圖",

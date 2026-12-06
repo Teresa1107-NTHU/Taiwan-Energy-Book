@@ -8614,3 +8614,281 @@ textarea[data-save="fuel_explain"] {
         padding: 8px 10px;
     }
 }
+
+/* =========================================================
+   B4：能源小幫手資訊層級與延伸閱讀
+========================================================= */
+
+
+/* =========================
+   能源小幫手閱讀提示
+========================= */
+
+.helper-reading-guide {
+    margin: 8px 0 0;
+    color: #64748b;
+    font-size: .92rem;
+    line-height: 1.75;
+}
+
+
+/* =========================
+   核心知識分類標籤
+========================= */
+
+.helper-level-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #64748b;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+
+/* =========================
+   重要觀念提示
+========================= */
+
+.helper-section .helper-key-point {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-left: 3px solid #6496aa;
+    border-radius: 8px;
+    background: #f3f8fb;
+    color: #334155;
+    font-size: .93rem;
+    line-height: 1.8;
+}
+
+.helper-key-point > strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #386579;
+    font-weight: 700;
+}
+
+
+/* =========================
+   模型提醒
+========================= */
+
+.helper-model-note {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e1e7eb;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: .85rem;
+    line-height: 1.75;
+}
+
+
+/* =========================
+   簡潔的能量流程
+========================= */
+
+.helper-section .helper-compact-flow {
+    margin: 10px 0 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.helper-compact-flow > span {
+    font-size: .85rem;
+}
+
+
+/* =========================
+   發電條件比較卡片
+========================= */
+
+.helper-factor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 16px;
+}
+
+.helper-factor-grid-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.helper-factor-card {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce5eb;
+    border-top: 3px solid #83a7bb;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+    .helper-factor-card > span {
+        display: block;
+        margin-bottom: 5px;
+        color: #64748b;
+        font-size: .69rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+    }
+
+    .helper-factor-card > h5 {
+        margin: 0 0 8px;
+        color: #1f2937;
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+.knowledge-card-content
+.helper-factor-card p {
+    margin: 0;
+    color: #334155;
+    font-size: .93rem;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   抽蓄水力流程
+========================= */
+
+.helper-storage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.helper-storage-card {
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce5eb;
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+    .helper-storage-card > strong {
+        display: block;
+        color: #386579;
+        font-size: .95rem;
+    }
+
+    .helper-storage-card .energy-flow {
+        margin-bottom: 0;
+    }
+
+
+/* =========================
+   延伸閱讀
+========================= */
+
+.helper-extra-reading {
+    margin: 14px 0 18px;
+    border: 1px solid #dce3e8;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+    .helper-extra-reading > summary {
+        position: relative;
+        padding: 13px 38px 13px 16px;
+        color: #475569;
+        font-size: .95rem;
+        font-weight: 700;
+        line-height: 1.65;
+        cursor: pointer;
+        list-style: none;
+    }
+
+
+        /* 隱藏預設三角形 */
+
+        .helper-extra-reading > summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .helper-extra-reading > summary::marker {
+            content: "";
+        }
+
+
+        /* 自訂展開／收合符號 */
+
+        .helper-extra-reading > summary::after {
+            content: "+";
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+
+    .helper-extra-reading[open] > summary::after {
+        content: "−";
+    }
+
+    .helper-extra-reading > summary:hover {
+        background: #eef4f7;
+        border-radius: 10px;
+    }
+
+    .helper-extra-reading > summary:focus-visible {
+        outline: 2px solid #6496aa;
+        outline-offset: 2px;
+        border-radius: 8px;
+    }
+
+
+/* 延伸內容 */
+
+.helper-extra-content {
+    padding: 2px 16px 16px;
+    border-top: 1px solid #e3e8ec;
+}
+
+.knowledge-card-content
+.helper-extra-content p {
+    margin: 10px 0 0;
+    color: #475569;
+    font-size: .91rem;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   平板與手機
+========================= */
+
+@media (max-width: 760px) {
+
+    .helper-factor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .helper-factor-grid-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .helper-factor-card {
+        padding: 11px;
+    }
+
+    .helper-section .helper-key-point {
+        padding: 10px 12px;
+    }
+
+    .helper-extra-reading > summary {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .helper-factor-grid-two {
+        grid-template-columns: 1fr;
+    }
+}

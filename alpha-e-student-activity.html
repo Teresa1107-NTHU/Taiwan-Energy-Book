@@ -5,7 +5,7 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>Alpha-E 學習挑戰｜臺灣能源互動電子書</title>
-    <link href="student-learning.css?v=22" rel="stylesheet"/>
+    <link href="student-learning.css?v=26" rel="stylesheet"/>
 </head>
 
 <body data-page-requires="alpha">
@@ -28,12 +28,15 @@
             <span class="eyebrow">ALPHA-E LEARNING CHALLENGE</span>
             <h1>先猜猜看，再進 Alpha-E 找答案</h1>
             <p>
-                你已經先認識核融合的基本概念，
-                也看過 Tokamak 如何建立高溫電漿環境。
-                接下來從自己的預測出發，
-                進入 Alpha-E 實際操作，
-                探索<strong>真空、粒子束與核種</strong>
-                如何影響核融合實驗。
+                你已經認識核融合的基本概念，
+                也看過 Tokamak 如何建立與維持高溫電漿。
+
+                接下來透過 Alpha-E 實際操作，
+                觀察<strong>
+                    實驗環境的建立、粒子加速
+                    與核融合反應
+                </strong>，
+                了解核融合實驗從準備到反應的過程。
             </p>
         </div>
     </header>
@@ -49,363 +52,1323 @@
             <strong>本頁學習方式</strong>
 
             <span>
-                回想前面的核融合概念 →
-                先寫下預測 →
+                回想核融合基本概念 →
+                先做出預測 →
                 開啟 Alpha-E 實際操作 →
-                記錄觀察 →
+                回答觀察問題 →
                 用自己的話解釋。
             </span>
-
         </div>
 
     </div>
 
     <main class="container">
-        <section>
+
+        <section class="alpha-experiment-overview">
+
+            <span class="eyebrow">
+                BEFORE THE CHALLENGES
+            </span>
+
+            <h3>Alpha-E 要帶我們探索什麼？</h3>
+
+            <p>
+                Alpha-E 是本教材用來探索核融合實驗過程的互動模組。
+                接下來將透過兩項挑戰，
+                了解研究人員如何準備實驗環境、
+                提高粒子能量，並觀察核融合反應。
+            </p>
+
+            <div class="alpha-overview-grid">
+
+                <article class="alpha-overview-card">
+
+                    <span>01 · PREPARATION</span>
+
+                    <h4>準備實驗環境</h4>
+
+                    <p>
+                        啟動電源與真空設備，
+                        建立適合後續實驗的環境。
+                    </p>
+
+                </article>
+
+                <article class="alpha-overview-card">
+
+                    <span>02 · ACCELERATION</span>
+
+                    <h4>提高粒子能量</h4>
+
+                    <p>
+                        透過粒子加速相關設備，
+                        讓粒子具有較高的動能。
+                    </p>
+
+                </article>
+
+                <article class="alpha-overview-card">
+
+                    <span>03 · FUSION</span>
+
+                    <h4>觀察核融合反應</h4>
+
+                    <p>
+                        觀察反應前後的粒子變化，
+                        以及核融合釋放的能量。
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="alpha-overview-note">
+
+                不用記住所有設備名稱與數值，
+                只要跟著挑戰中的操作提示，
+                觀察每個階段發生的變化即可。
+
+            </div>
+
+        </section>
+        <!-- =========================================
+         CHALLENGE 01：建立實驗環境
+    ========================================== -->
+
+        <section class="alpha-vacuum-challenge">
+
             <div class="section-intro">
 
                 <span class="eyebrow">CHALLENGE 01</span>
 
-                <h2>為什麼 Alpha-E 的粒子加速環境需要低壓、低碰撞？</h2>
+                <h2>為什麼核融合實驗前要先抽真空？</h2>
 
                 <p>
-                    先從自己的直覺預測：當腔體中的背景氣體逐漸變少，
-                    高速粒子與其他粒子碰撞的情況可能會怎麼改變？
-                    接著進入 Alpha-E 實際操作真空系統，
-                    最後再利用
-                    <button type="button"
-                            class="inline-term"
-                            data-term="mean-free-path"
-                            aria-expanded="false">
-                        平均自由徑
-                    </button>
-                    的概念解釋你觀察到的現象。
+                    前面在 Tokamak 已經認識真空環境的重要性。
+                    接下來實際操作 Alpha-E 的真空設備，
+                    觀察研究人員如何建立適合後續實驗的環境。
                 </p>
 
                 <div class="single-attempt-notice">
+
                     <strong>作答提醒</strong>
+
                     <span>
-                        CHALLENGE 01 只有一次正式提交機會。
-                        請完成所有步驟並確認內容後再儲存；
-                        儲存後本挑戰的答案將無法修改。
+                        CHALLENGE 01 只有一次正式作答機會。
+                        請完成三個步驟並確認答案後再儲存；
+                        儲存後將無法修改。
                     </span>
+
                 </div>
 
-                <div class="term-popover"
-                     id="term-mean-free-path"
-                     hidden>
-
-                    <div class="term-popover-head">
-                        <strong>平均自由徑</strong>
-                        <span>Mean Free Path</span>
-                    </div>
-
-                    <p>
-                        指粒子在連續兩次碰撞之間，
-                        平均可以移動的距離。
-                        當背景氣體較稀薄、碰撞較少時，
-                        粒子通常可以移動更遠才再次發生碰撞。
-                    </p>
-                </div>
             </div>
 
+
             <div class="activity-steps">
+
+
+                <!-- =====================================
+                 STEP 1：預測
+            ====================================== -->
+
                 <article class="activity-step">
 
                     <span class="tag">STEP 1 · 先猜猜看</span>
 
                     <h4>
-                        當腔體壓力降低、背景氣體變得比較稀薄時，
-                        你認為高速粒子在前進過程中會比較容易，
-                        還是比較不容易撞到其他粒子？
+                        你認為在進行核融合實驗之前，
+                        為什麼需要先抽走裝置內大部分的空氣？
                     </h4>
 
                     <div class="choice-list"
                          data-radio-group="vacuum_predict">
 
                         <label class="choice">
+
                             <input name="vacuum_predict"
                                    type="radio"
-                                   value="collision_down">
-                            與其他粒子碰撞的機會減少
+                                   value="reduce_interference">
+
+                            為了減少其他氣體對實驗的干擾。
+
                         </label>
 
+
                         <label class="choice">
+
                             <input name="vacuum_predict"
                                    type="radio"
-                                   value="collision_up">
-                            與其他粒子碰撞的機會增加
+                                   value="increase_temperature">
+
+                            為了讓裝置內的氣體溫度升高。
+
                         </label>
 
+
                         <label class="choice">
+
                             <input name="vacuum_predict"
                                    type="radio"
-                                   value="same">
-                            碰撞情況大致不會改變
+                                   value="increase_fuel">
+
+                            為了增加裝置內的燃料氣體。
+
                         </label>
 
+
                         <label class="choice">
+
                             <input name="vacuum_predict"
                                    type="radio"
                                    value="unknown">
-                            我還不確定
+
+                            我還不確定。
+
                         </label>
 
                     </div>
 
-                    <textarea data-save="vacuum_reason"
-                              placeholder="為什麼你會這樣預測？"></textarea>
+                    <p class="alpha-predict-note">
+                        先依照自己的想法選擇，
+                        再進入下一個步驟。
+                    </p>
 
                 </article>
+
+
+
+                <!-- =====================================
+                 STEP 2：觀察
+            ====================================== -->
 
                 <article class="activity-step">
 
                     <span class="tag">STEP 2 · 動手看看</span>
 
-                    <h4>
-                        進入 Alpha-E，依序操作
-                        電源（Power） → 前級真空泵（Rough Pump） → 渦輪分子泵（Turbo Pump）。
-                    </h4>
+                    <h4>試著建立 Alpha-E 的真空環境</h4>
 
                     <p>
-                        觀察腔體壓力、真空進度與時間的變化。
-                        想想看：當背景氣體逐漸被抽走時，
-                        粒子在腔體中可能會遇到什麼不同的環境？
+                        開啟 Alpha-E 後，
+                        依照下列順序操作真空設備。
                     </p>
 
-                    <a class="btn btn-dark"
+
+                    <div class="alpha-vacuum-operation-list">
+
+                        <div class="alpha-operation-item">
+
+                            <b>1</b>
+
+                            <div>
+                                <strong>Power</strong>
+                                <small>開啟電源</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="alpha-operation-item">
+
+                            <b>2</b>
+
+                            <div>
+                                <strong>Rough Pump</strong>
+                                <small>啟動前級真空泵</small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="alpha-operation-item">
+
+                            <b>3</b>
+
+                            <div>
+                                <strong>Turbo Pump</strong>
+                                <small>啟動渦輪分子泵</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alpha-observe-note">
+
+                        <strong>觀察重點 👀</strong>
+
+                        <p>
+                            注意 Vacuum 區域中的
+                            <strong>壓力（Pressure）</strong>數值。
+                        </p>
+
+                        <p>
+                            完成真空操作後，
+                            請先回到本頁回答問題，
+                            暫時不需要繼續操作其他設備。
+                        </p>
+
+                    </div>
+
+
+                    <a class="btn btn-dark alpha-vacuum-open-btn"
                        href="alpha-e.html"
                        rel="noopener"
-                       style="margin-top:14px"
                        target="_blank">
-                        開啟 Alpha-E
+
+                        開啟 Alpha-E ↗
+
                     </a>
 
-                    <textarea data-save="vacuum_observe"
-                              placeholder="記錄你在 Alpha-E 中看到的變化……"></textarea>
+
+                    <div class="alpha-observe-question">
+
+                        <h4>
+                            啟動真空泵後，
+                            裝置內的壓力發生了什麼變化？
+                        </h4>
+
+                        <div class="choice-list"
+                             data-radio-group="vacuum_observe">
+
+
+                            <label class="choice">
+
+                                <input name="vacuum_observe"
+                                       type="radio"
+                                       value="pressure_up">
+
+                                壓力逐漸增加。
+
+                            </label>
+
+
+                            <label class="choice">
+
+                                <input name="vacuum_observe"
+                                       type="radio"
+                                       value="pressure_down">
+
+                                壓力逐漸降低。
+
+                            </label>
+
+
+                            <label class="choice">
+
+                                <input name="vacuum_observe"
+                                       type="radio"
+                                       value="pressure_same">
+
+                                壓力沒有明顯改變。
+
+                            </label>
+
+
+                            <label class="choice">
+
+                                <input name="vacuum_observe"
+                                       type="radio"
+                                       value="not_observed">
+
+                                我沒有觀察到。
+
+                            </label>
+
+                        </div>
+
+                    </div>
 
                 </article>
+
+
+
+                <!-- =====================================
+                 STEP 3：解釋
+            ====================================== -->
 
                 <article class="activity-step">
 
                     <span class="tag">STEP 3 · 說說看</span>
 
                     <h4>
-                        根據剛才的操作，你認為為什麼 Alpha-E 要先降低腔體中的背景氣體，
-                        再進行後續的粒子加速與粒子束建立？
+                        根據剛才的操作，
+                        你認為在核融合實驗開始前，
+                        先抽走裝置內大部分的空氣有什麼幫助？
                     </h4>
 
-                    <p>
-                        試著從
-                        <strong>「背景氣體變少」</strong>
-                        和
-                        <strong>「粒子碰撞減少」</strong>
-                        兩個角度來說明。
-                        如果你想進一步理解，也可以點擊前面的
-                        <button type="button"
-                                class="inline-term"
-                                data-term="mean-free-path"
-                                aria-expanded="false">
-                            平均自由徑
-                        </button>
-                        查看補充概念。
-                    </p>
+
+                    <div class="alpha-answer-guide">
+
+                        <strong>可以從這個方向思考：</strong>
+
+                        <p>
+                            裝置內原本的空氣，
+                            與後續實驗需要使用的燃料，
+                            有什麼不同？
+                        </p>
+
+                    </div>
+
 
                     <textarea data-save="vacuum_explain"
-                              placeholder="用自己的話說明：為什麼低壓、低碰撞環境有助於後續粒子加速與粒子束建立？"></textarea>
+                              placeholder="我認為先抽走空氣，可以讓後續的實驗……"></textarea>
+
+
+                    <p class="alpha-simple-answer-note">
+                        不需要使用專業術語，
+                        用自己的話簡單說明即可。
+                    </p>
 
                 </article>
+
             </div>
+
+
+
+            <!-- 正式儲存答案 -->
 
             <div class="challenge-save-actions">
 
                 <button type="button"
                         class="quiz-save-btn"
                         id="challenge1SaveBtn">
+
                     儲存 CHALLENGE 01 答案
+
                 </button>
 
                 <span class="quiz-save-status pending"
                       id="challenge1SaveStatus">
+
                     請先完成三個步驟的回答
+
                 </span>
 
             </div>
+
+
+
+            <!-- =====================================
+             挑戰後的概念整理
+        ====================================== -->
+
+            <div class="alpha-vacuum-review"
+                 id="challenge1Review"
+                 hidden>
+
+                <span class="eyebrow">CHALLENGE 01 REVIEW</span>
+
+                <h3>剛剛的真空操作，為什麼重要？</h3>
+
+                <p>
+                    真空泵會將裝置內的大部分空氣抽走，
+                    使腔體中的氣體減少、壓力降低，
+                    為後續實驗建立適合的環境。
+                </p>
+
+
+                <div class="alpha-vacuum-flow">
+
+                    <span>抽走大部分空氣</span>
+
+                    <b>→</b>
+
+                    <span>腔體壓力降低</span>
+
+                    <b>→</b>
+
+                    <span>減少其他氣體干擾</span>
+
+                </div>
+
+
+                <div class="alpha-vacuum-key-note">
+
+                    <strong>記住這個重點：</strong>
+
+                    抽真空不是為了直接產生核融合，
+                    而是為後續實驗做好環境準備。
+
+                </div>
+
+
+                <details class="alpha-vacuum-extra">
+
+                    <summary>
+                        延伸閱讀｜為什麼真空也有助於粒子加速？
+                    </summary>
+
+                    <p>
+                        當裝置內不需要的氣體減少時，
+                        高速粒子與這些氣體粒子發生碰撞的機會也會降低，
+                        有助於後續粒子的傳輸。
+                    </p>
+
+                    <p>
+                        科學家將粒子在兩次碰撞之間
+                        平均可以移動的距離，
+                        稱為<strong>平均自由徑（Mean Free Path）</strong>。
+                    </p>
+
+                    <p>
+                        這是進一步理解粒子運動的概念，
+                        本次挑戰不需要記住這個專有名詞。
+                    </p>
+
+                </details>
+
+            </div>
+
         </section>
 
-        <section style="margin-top:52px">
+        <!-- =========================================
+         CHALLENGE 02：從粒子加速到核融合
+    ========================================== -->
+
+        <section class="alpha-fusion-challenge"
+                 style="margin-top:52px">
+
             <div class="section-intro">
+
                 <span class="eyebrow">CHALLENGE 02</span>
-                <h2>不同核種，會對應相同的核融合反應嗎？</h2>
-                <p>
-                    這次要比較「能不能形成粒子束」與
-                    「能不能符合特定核融合反應的反應物條件」。
-                </p>
+
+                <h2>從粒子加速到核融合，能量是如何釋放的？</h2>
 
                 <p>
-                    在本模組中，選擇 Hydrogen 代表以氫作為粒子來源，
-                    用來建立對應 p–¹¹B 反應所需的質子束；
-                    選擇 Deuterium 則會形成不同核種的離子束。
+                    剛剛已經認識如何建立適合核融合實驗的環境。
+                    接下來繼續探索 Alpha-E，
+                    觀察粒子如何獲得能量，
+                    並認識核融合反應前後的變化。
                 </p>
+
+                <div class="single-attempt-notice">
+
+                    <strong>作答提醒</strong>
+
+                    <span>
+                        CHALLENGE 02 只有一次正式作答機會。
+                        請完成三個步驟並確認答案後再儲存；
+                        儲存後將無法修改。
+                    </span>
+
+                </div>
+
             </div>
 
-            <div class="single-attempt-notice">
-                <strong>作答提醒</strong>
-                <span>
-                    CHALLENGE 02 只有一次正式提交機會。
-                    請完成所有步驟並確認內容後再儲存；
-                    儲存後本挑戰的答案將無法修改。
-                </span>
-            </div>
 
             <div class="activity-steps">
+
+
+                <!-- =====================================
+                 STEP 1：預測
+            ====================================== -->
+
                 <article class="activity-step">
+
                     <span class="tag">STEP 1 · 先猜猜看</span>
 
                     <h4>
-                        如果把入射粒子從氫（Hydrogen）改成氘（Deuterium），
-                        即使兩者都能形成離子束，你認為還能視為相同的 p–¹¹B 核融合反應嗎？
+                        在核融合實驗中，
+                        研究人員為什麼要先提高粒子的動能？
                     </h4>
 
-                    <textarea data-save="fuel_predict" placeholder="先寫下你的預測，以及你判斷的理由……"></textarea>
-                </article>
+                    <div class="choice-list"
+                         data-radio-group="fuel_predict">
 
-                <article class="activity-step">
-                    <span class="tag">STEP 2 · 動手看看</span>
-                    <h4>
-                        分別使用氘（Deuterium）與氫（Hydrogen）完成操作，觀察兩者的差異。
-                    </h4>
+                        <label class="choice">
 
-                    <p>
-                        比較兩種情況下 Beam 是否能建立，
-                        以及 p–¹¹B 反應是否符合啟動條件。
+                            <input name="fuel_predict"
+                                   type="radio"
+                                   value="remove_charge">
+
+                            讓原子核不再帶有電荷。
+
+                        </label>
+
+
+                        <label class="choice">
+
+                            <input name="fuel_predict"
+                                   type="radio"
+                                   value="increase_fusion_chance">
+
+                            增加原子核彼此接近並發生核融合的機會。
+
+                        </label>
+
+
+                        <label class="choice">
+
+                            <input name="fuel_predict"
+                                   type="radio"
+                                   value="reduce_air">
+
+                            讓裝置內的空氣逐漸減少。
+
+                        </label>
+
+
+                        <label class="choice">
+
+                            <input name="fuel_predict"
+                                   type="radio"
+                                   value="unknown">
+
+                            我還不確定。
+
+                        </label>
+
+                    </div>
+
+                    <p class="alpha-predict-note">
+
+                        先依照自己的想法選擇，
+                        再進入下一個步驟。
+
                     </p>
 
-                    <a class="btn btn-dark" href="alpha-e.html" rel="noopener" style="margin-top:14px" target="_blank">
-                        再次開啟 Alpha-E
-                    </a>
-
-                    <textarea data-save="fuel_observe"
-                              placeholder="氘（Deuterium）和氫（Hydrogen）有什麼不同？"></textarea>
                 </article>
+
+
+
+                <!-- =====================================
+                 STEP 2：觀察
+            ====================================== -->
 
                 <article class="activity-step">
+
+                    <span class="tag">STEP 2 · 動手看看</span>
+
+                    <h4>完成一次 Alpha-E 核融合實驗模擬</h4>
+
+                    <p>
+                        再次開啟 Alpha-E，
+                        依照操作面板中的提示，
+                        完成從實驗準備到核融合反應的過程。
+                    </p>
+
+
+                    <div class="alpha-vacuum-operation-list">
+
+                        <div class="alpha-operation-item">
+
+                            <b>1</b>
+
+                            <div>
+
+                                <strong>Preparation</strong>
+
+                                <small>
+                                    確認已建立真空環境
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="alpha-operation-item">
+
+                            <b>2</b>
+
+                            <div>
+
+                                <strong>Hydrogen</strong>
+
+                                <small>
+                                    選擇氫作為粒子來源
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="alpha-operation-item">
+
+                            <b>3</b>
+
+                            <div>
+
+                                <strong>Beam On</strong>
+
+                                <small>
+                                    依照面板指引完成準備，
+                                    建立高能粒子束
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="alpha-operation-item">
+
+                            <b>4</b>
+
+                            <div>
+
+                                <strong>Start Reaction</strong>
+
+                                <small>
+                                    開始並觀察核融合反應動畫
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="alpha-observe-note">
+
+                        <strong>觀察重點 👀</strong>
+
+                        <p>
+                            請注意反應開始前後，
+                            粒子的種類與畫面呈現有什麼變化。
+                        </p>
+
+                        <p>
+                            同時觀察
+                            <strong>Energy Released（能量釋放）</strong>
+                            的數值變化。
+                        </p>
+
+                        <p>
+                            等待反應動畫播放完成，
+                            再回到本頁回答問題。
+                        </p>
+
+                    </div>
+
+
+                    <a class="btn btn-dark alpha-vacuum-open-btn"
+                       href="alpha-e.html"
+                       rel="noopener"
+                       target="_blank">
+
+                        再次開啟 Alpha-E ↗
+
+                    </a>
+
+
+                    <div class="alpha-observe-question">
+
+                        <h4>
+                            在 Alpha-E 的核融合反應動畫中，
+                            你觀察到什麼現象？
+                        </h4>
+
+                        <div class="choice-list"
+                             data-radio-group="fuel_observe">
+
+
+                            <label class="choice">
+
+                                <input name="fuel_observe"
+                                       type="radio"
+                                       value="particles_disappear">
+
+                                原本的粒子完全消失，
+                                沒有形成其他粒子。
+
+                            </label>
+
+
+                            <label class="choice">
+
+                                <input name="fuel_observe"
+                                       type="radio"
+                                       value="movement_only">
+
+                                粒子只是移動，
+                                沒有發生核反應。
+
+                            </label>
+
+
+                            <label class="choice">
+
+                                <input name="fuel_observe"
+                                       type="radio"
+                                       value="new_particles_energy">
+
+                                反應後形成新的粒子，
+                                並呈現能量釋放。
+
+                            </label>
+
+
+                            <label class="choice">
+
+                                <input name="fuel_observe"
+                                       type="radio"
+                                       value="not_observed">
+
+                                我沒有觀察到反應結果。
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- =====================================
+                 STEP 3：解釋
+            ====================================== -->
+
+                <article class="activity-step">
+
                     <span class="tag">STEP 3 · 說說看</span>
+
                     <h4>
-                        為什麼「能形成高能離子束」不代表「一定能發生指定的 p–¹¹B 核融合反應」？
+                        從剛才的操作來看，
+                        為什麼核融合不是只要把兩種粒子放在一起，
+                        就一定會發生？
                     </h4>
 
-                    <textarea data-save="fuel_explain" placeholder="試著從『核種』、『反應物』與『核反應種類』來說明……"></textarea>
+
+                    <div class="alpha-answer-guide">
+
+                        <strong>可以從這個方向思考：</strong>
+
+                        <p>
+                            回想原子核之間的排斥，
+                            以及剛才粒子加速的過程。
+                        </p>
+
+                    </div>
+
+
+                    <textarea data-save="fuel_explain"
+                              placeholder="我認為核融合需要……"></textarea>
+
+
+                    <p class="alpha-simple-answer-note">
+
+                        不需要使用專業術語，
+                        用自己的話簡單說明即可。
+
+                    </p>
+
                 </article>
+
             </div>
+
+
+
+            <!-- =====================================
+             正式儲存答案
+        ====================================== -->
 
             <div class="challenge-save-actions">
 
                 <button type="button"
                         class="quiz-save-btn"
                         id="challenge2SaveBtn">
+
                     儲存 CHALLENGE 02 答案
+
                 </button>
 
                 <span class="quiz-save-status pending"
                       id="challenge2SaveStatus">
+
                     請先完成三個步驟的回答
+
                 </span>
 
             </div>
-        </section>
 
-        <section style="margin-top:32px">
-            <div class="concept-bridge">
-                <div class="concept-bridge-head">
-                    <span>挑戰後整理</span>
-                    <h3>為什麼換一種粒子，反應就可能不同？</h3>
+
+
+            <!-- =====================================
+             挑戰後的概念整理
+        ====================================== -->
+
+            <div class="alpha-vacuum-review alpha-fusion-review"
+                 id="challenge2Review"
+                 hidden>
+
+                <span class="eyebrow">CHALLENGE 02 REVIEW</span>
+
+                <h3>剛剛的核融合反應，發生了什麼？</h3>
+
+                <p>
+                    Alpha-E 呈現的是質子與硼-11
+                    發生核融合的反應。
+                    研究人員需要先讓粒子具有較高的動能，
+                    增加原子核彼此接近並發生反應的機會。
+                </p>
+
+
+
+                <!-- 核融合反應示意圖 -->
+
+                <div class="alpha-fusion-visual">
+
+                    <svg viewBox="0 0 640 270"
+                         role="img"
+                         aria-label="質子與硼-11發生核融合後形成三個Alpha粒子並釋放能量的簡化示意圖">
+
+
+                        <!-- 左側：反應前 -->
+
+                        <rect x="10" y="10"
+                              width="280" height="250"
+                              rx="15"
+                              fill="#fff5ef"
+                              stroke="#e0c5b5" />
+
+                        <text x="150" y="42"
+                              font-size="18"
+                              font-weight="bold"
+                              text-anchor="middle"
+                              fill="#111827">
+
+                            反應前
+
+                        </text>
+
+
+                        <!-- 入射質子 -->
+
+                        <circle cx="48" cy="130"
+                                r="13"
+                                fill="#d97770"
+                                stroke="#ffffff" />
+
+                        <text x="48" y="135"
+                              font-size="15"
+                              font-weight="bold"
+                              text-anchor="middle"
+                              fill="#ffffff">+</text>
+
+                        <text x="48" y="179"
+                              font-size="15"
+                              text-anchor="middle"
+                              fill="#374151">
+
+                            質子
+
+                        </text>
+
+
+                        <!-- 粒子前進方向 -->
+
+                        <path d="M70 130 H119
+                         M107 121 L119 130 L107 139"
+                              fill="none"
+                              stroke="#b96338"
+                              stroke-width="3" />
+
+
+                        <!-- 硼-11 原子核：5 個質子 -->
+
+                        <g fill="#d97770"
+                           stroke="#ffffff"
+                           stroke-width="1.5">
+
+                            <circle cx="165" cy="100" r="13" />
+                            <circle cx="195" cy="100" r="13" />
+                            <circle cx="150" cy="130" r="13" />
+                            <circle cx="180" cy="130" r="13" />
+                            <circle cx="210" cy="130" r="13" />
+
+                        </g>
+
+
+                        <!-- 硼-11 原子核：6 個中子 -->
+
+                        <g fill="#779bbd"
+                           stroke="#ffffff"
+                           stroke-width="1.5">
+
+                            <circle cx="135" cy="100" r="13" />
+                            <circle cx="225" cy="100" r="13" />
+                            <circle cx="165" cy="160" r="13" />
+                            <circle cx="195" cy="160" r="13" />
+                            <circle cx="150" cy="70" r="13" />
+                            <circle cx="210" cy="70" r="13" />
+
+                        </g>
+
+
+                        <text x="180" y="205"
+                              font-size="16"
+                              text-anchor="middle"
+                              font-weight="bold"
+                              fill="#374151">
+
+                            硼-11
+
+                        </text>
+
+
+                        <!-- 中間：反應箭頭 -->
+
+                        <path d="M300 130 H338
+                         M327 121 L338 130 L327 139"
+                              fill="none"
+                              stroke="#64748b"
+                              stroke-width="3" />
+
+
+                        <!-- 右側：反應後 -->
+
+                        <rect x="350" y="10"
+                              width="280" height="250"
+                              rx="15"
+                              fill="#f1f8f5"
+                              stroke="#b9d7c9" />
+
+
+                        <text x="490" y="42"
+                              font-size="18"
+                              font-weight="bold"
+                              text-anchor="middle"
+                              fill="#111827">
+
+                            反應後
+
+                        </text>
+
+
+                        <!-- 第一個 Alpha 粒子 -->
+
+                        <g transform="translate(415 90)">
+
+                            <circle cx="-10" cy="-10"
+                                    r="12" fill="#d97770"
+                                    stroke="#ffffff" />
+
+                            <circle cx="10" cy="-10"
+                                    r="12" fill="#779bbd"
+                                    stroke="#ffffff" />
+
+                            <circle cx="-10" cy="10"
+                                    r="12" fill="#779bbd"
+                                    stroke="#ffffff" />
+
+                            <circle cx="10" cy="10"
+                                    r="12" fill="#d97770"
+                                    stroke="#ffffff" />
+
+                        </g>
+
+
+                        <!-- 第二個 Alpha 粒子 -->
+
+                        <g transform="translate(565 90)">
+
+                            <circle cx="-10" cy="-10"
+                                    r="12" fill="#d97770"
+                                    stroke="#ffffff" />
+
+                            <circle cx="10" cy="-10"
+                                    r="12" fill="#779bbd"
+                                    stroke="#ffffff" />
+
+                            <circle cx="-10" cy="10"
+                                    r="12" fill="#779bbd"
+                                    stroke="#ffffff" />
+
+                            <circle cx="10" cy="10"
+                                    r="12" fill="#d97770"
+                                    stroke="#ffffff" />
+
+                        </g>
+
+
+                        <!-- 第三個 Alpha 粒子 -->
+
+                        <g transform="translate(490 176)">
+
+                            <circle cx="-10" cy="-10"
+                                    r="12" fill="#d97770"
+                                    stroke="#ffffff" />
+
+                            <circle cx="10" cy="-10"
+                                    r="12" fill="#779bbd"
+                                    stroke="#ffffff" />
+
+                            <circle cx="-10" cy="10"
+                                    r="12" fill="#779bbd"
+                                    stroke="#ffffff" />
+
+                            <circle cx="10" cy="10"
+                                    r="12" fill="#d97770"
+                                    stroke="#ffffff" />
+
+                        </g>
+
+
+                        <text x="490" y="126"
+                              font-size="15"
+                              font-weight="bold"
+                              text-anchor="middle"
+                              fill="#b7791f">
+
+                            能量釋放
+
+                        </text>
+
+                        <text x="490" y="238"
+                              font-size="16"
+                              font-weight="bold"
+                              text-anchor="middle"
+                              fill="#374151">
+
+                            3 個 α 粒子
+
+                        </text>
+
+                    </svg>
+
+                </div>
+
+
+                <div class="alpha-fusion-legend">
+
+                    <span>
+                        <i class="alpha-proton-dot"></i>
+                        質子
+                    </span>
+
+                    <span>
+                        <i class="alpha-neutron-dot"></i>
+                        中子
+                    </span>
+
+                </div>
+
+
+                <small class="alpha-fusion-caption">
+
+                    p–¹¹B 核融合反應簡化示意。
+                    圖中粒子的大小與位置並非實際比例，
+                    反應釋放的能量主要由產物的動能帶走。
+
+                </small>
+
+
+
+                <!-- 四個核心概念 -->
+
+                <div class="alpha-fusion-concept-grid">
+
+
+                    <article class="alpha-fusion-concept-card">
+
+                        <span>01 · ENERGY</span>
+
+                        <h4>提高粒子動能</h4>
+
+                        <p>
+                            原子核帶正電，彼此接近時會互相排斥。
+                            提高粒子的動能，
+                            可以增加原子核彼此接近的機會。
+                        </p>
+
+                    </article>
+
+
+                    <article class="alpha-fusion-concept-card">
+
+                        <span>02 · REACTANTS</span>
+
+                        <h4>適當的反應物</h4>
+
+                        <p>
+                            不同核融合反應需要不同的原子核。
+                            本模組介紹的是質子與硼-11 的反應。
+                        </p>
+
+                    </article>
+
+
+                    <article class="alpha-fusion-concept-card">
+
+                        <span>03 · PRODUCTS</span>
+
+                        <h4>形成新的粒子</h4>
+
+                        <p>
+                            質子與硼-11 發生核融合反應後，
+                            最終可以形成三個 α 粒子，
+                            也就是三個氦-4 原子核。
+                        </p>
+
+                    </article>
+
+
+                    <article class="alpha-fusion-concept-card">
+
+                        <span>04 · ENERGY RELEASE</span>
+
+                        <h4>核融合釋放能量</h4>
+
+                        <p>
+                            在這個反應中，
+                            反應後粒子的總靜止質量比反應前略小。
+                            質量差所對應的能量，
+                            主要轉為反應產物的動能。
+                        </p>
+
+                    </article>
+
+                </div>
+
+
+
+                <!-- 核融合反應式 -->
+
+                <div class="alpha-fusion-equation">
+
+                    <strong>
+                        p + ¹¹B → 3α + energy
+                    </strong>
+
+                    <small>
+                        認識反應物、反應產物與能量釋放即可，
+                        不需要背誦反應式。
+                    </small>
+
+                </div>
+
+
+
+                <div class="alpha-vacuum-key-note">
+
+                    <strong>記住這個重點：</strong>
+
+                    提高粒子的動能可以增加核融合發生的機會，
+                    但仍然需要適當的反應物與實驗條件。
+                    核融合反應可能形成新的粒子並釋放能量。
+
+                </div>
+
+
+
+                <!-- 進階知識：不列入必答任務 -->
+
+                <details class="alpha-vacuum-extra">
+
+                    <summary>
+                        延伸探索｜如果將氫換成氘，反應會一樣嗎？
+                    </summary>
+
                     <p>
-                        剛剛的比較告訴我們：「能形成高能粒子束」與「符合某一特定核融合反應」是兩件不同的事。
+                        一般氫（氕）的原子核只有一個質子，
+                        氘的原子核則由一個質子與一個中子組成。
                     </p>
-                </div>
 
-                <div class="fusion-core-grid" style="margin-top:18px">
-                    <article class="fusion-core-card">
-                        <span>01</span>
-                        <h3>核種會影響核反應</h3>
-                        <p>
-                            核融合反應會受到參與反應核種的影響。
-                            改變入射粒子的種類，可能改變可發生的反應與反應產物。
-                        </p>
-                    </article>
+                    <p>
+                        它們雖然都屬於氫元素，
+                        但原子核的組成並不完全相同。
+                        改變參與反應的原子核，
+                        可能改變核融合反應及其產物。
+                    </p>
 
-                    <article class="fusion-core-card">
-                        <span>02</span>
-                        <h3>高能量並不是唯一條件</h3>
-                        <p>
-                            粒子具有足夠能量可以提高接近其他原子核的機會，
-                            但要發生指定反應，還必須符合相對應的反應物組合。
-                        </p>
-                    </article>
+                    <p>
+                        本模組呈現的是質子與硼-11 的核融合反應。
+                        即使其他種類的離子也能形成粒子束，
+                        並不代表它們會發生相同的核融合反應。
+                    </p>
 
-                    <article class="fusion-core-card">
-                        <span>03</span>
-                        <h3>本教材的 p–¹¹B</h3>
-                        <p>
-                            p 代表質子，¹¹B 代表硼-11。
-                            本教材呈現的 p–¹¹B 反應最終形成三個 α 粒子並釋放能量。
-                        </p>
-                    </article>
-                </div>
+                    <p>
+                        有興趣的話，
+                        可以回到 Alpha-E 自行比較
+                        Hydrogen 與 Deuterium 的操作結果。
+                        這部分不需要另外提交答案。
+                    </p>
 
-                <div class="fusion-reaction">
-                    <strong>p + ¹¹B → 3α + energy</strong>
-                </div>
+                </details>
+
             </div>
+
         </section>
 
-        <section style="margin-top:52px">
+        <section id="alphaQuickReview"
+                 style="margin-top:52px">
             <div class="section-intro">
                 <span class="eyebrow">QUICK REVIEW</span>
                 <h2>最後把核融合的關鍵概念連起來</h2>
             </div>
 
-            <div class="summary-strip">
-                <article class="summary-card">
-                    <strong>原子核之間的排斥</strong>
-                    <p>
-                        帶正電的原子核彼此接近時會受到庫侖斥力，
-                        因此核融合需要粒子具有足夠高的能量。
-                    </p>
-                </article>
+            <div class="summary-strip"
+                 id="alphaQuickReviewContent"
+                 hidden>
 
                 <article class="summary-card">
-                    <strong>高能粒子</strong>
+
+                    <strong>01｜準備實驗環境</strong>
+
                     <p>
-                        粒子具有較高動能時，
-                        更有機會接近到核力可以發揮作用的極短距離。
+                        抽走裝置內大部分的空氣，
+                        可以降低腔體壓力，
+                        並減少其他氣體對實驗的干擾。
                     </p>
+
                 </article>
 
-                <article class="summary-card">
-                    <strong>低碰撞環境</strong>
-                    <p>
-                        降低背景氣體密度，可以減少非必要碰撞，
-                        並增加粒子的平均自由徑。
-                    </p>
-                </article>
 
                 <article class="summary-card">
-                    <strong>核種很重要</strong>
+
+                    <strong>02｜提高粒子動能</strong>
+
                     <p>
-                        不同原子核會對應不同的核反應與產物，
-                        不能只看粒子能量是否足夠。
+                        原子核帶正電，彼此接近時會互相排斥。
+                        提高粒子的動能，
+                        可以增加核融合發生的機會。
                     </p>
+
                 </article>
 
+
                 <article class="summary-card">
-                    <strong>p–¹¹B 核融合</strong>
+
+                    <strong>03｜適當的反應物</strong>
+
                     <p>
-                        本教材中的反應由質子與硼-11 參與，
-                        最終可形成三個 α 粒子並釋放能量。
+                        不同種類的原子核可能對應不同的核融合反應，
+                        不能只看粒子的能量是否足夠。
                     </p>
+
                 </article>
+
+
+                <article class="summary-card">
+
+                    <strong>04｜核融合反應</strong>
+
+                    <p>
+                        Alpha-E 呈現質子與硼-11 的反應，
+                        反應後最終形成三個 α 粒子。
+                    </p>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <strong>05｜能量釋放</strong>
+
+                    <p>
+                        在這個核融合反應中，
+                        反應前後的總靜止質量差所對應的能量，
+                        主要由反應產物的動能帶走。
+                    </p>
+
+                </article>
+
             </div>
 
             <div class="phase-footer">
@@ -437,6 +1400,6 @@
         <p>本網站為教育與學術用途開發。</p>
     </footer>
 
-    <script src="student-learning.js?v=22"></script>
+    <script src="student-learning.js?v=26"></script>
 </body>
 </html>

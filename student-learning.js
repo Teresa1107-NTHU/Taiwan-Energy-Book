@@ -63,20 +63,27 @@ const ENERGY_SUBMIT_URL =
             ) || "",
 
 
+        // =========================
+        // CHALLENGE 01：新版
+        // =========================
+
         vacuum_predict:
             localStorage.getItem(
                 "energy_answer_vacuum_predict"
             ) || "",
 
-        vacuum_reason:
-            localStorage.getItem(
-                "energy_answer_vacuum_reason"
-            ) || "",
+
+        // 新版已取消預測理由題
+        // 保留欄位以相容原本的 Google Sheets
+
+        vacuum_reason: "",
+
 
         vacuum_observe:
             localStorage.getItem(
                 "energy_answer_vacuum_observe"
             ) || "",
+
 
         vacuum_explain:
             localStorage.getItem(
@@ -3448,11 +3455,11 @@ function updateTokamakPanel() {
      </span>`;
 
         description.textContent =
-    "模型初始畫面為 Tokamak 整體結構，可先觀察真空容器、磁場線圈與其他設備的位置。按下「開始導覽」後，模型與中文說明會同步切換，逐步了解 Tokamak 如何建立並控制核融合所需的環境。";
+            "眼前的模型是一座 Tokamak 核融合研究裝置。它的主要目的，是建立並控制高溫電漿。請按下「開始導覽」，觀察真空容器、磁場線圈與其他設備，了解它們如何共同維持適合核融合研究的環境。";
 
         if (energy) {
             energy.textContent =
-                "核融合條件：真空、電漿與磁場";
+                "核心概念：高溫・真空・磁場";
         }
 
         if (prevBtn) {
@@ -4471,110 +4478,137 @@ if (key === "tokamak") {
 // =========================
 // Alpha-E 挑戰
 // =========================
-if (key === "challenge") {
+    // =========================
+    // Alpha-E 挑戰
+    // =========================
 
-    const vacuumPredict =
-        document.querySelector(
-            'input[name="vacuum_predict"]:checked'
-        );
+    if (key === "challenge") {
 
-    const vacuumReason =
-        document.querySelector(
-            'textarea[data-save="vacuum_reason"]'
-        );
+        // CHALLENGE 01：預測、觀察、解釋
 
-    const vacuumObserve =
-        document.querySelector(
-            'textarea[data-save="vacuum_observe"]'
-        );
+        const vacuumPredict =
+            document.querySelector(
+                'input[name="vacuum_predict"]:checked'
+            );
 
-    const vacuumExplain =
-        document.querySelector(
-            'textarea[data-save="vacuum_explain"]'
-        );
+        const vacuumObserve =
+            document.querySelector(
+                'input[name="vacuum_observe"]:checked'
+            );
 
-
-    const fuelPredict =
-        document.querySelector(
-            'textarea[data-save="fuel_predict"]'
-        );
-
-    const fuelObserve =
-        document.querySelector(
-            'textarea[data-save="fuel_observe"]'
-        );
-
-    const fuelExplain =
-        document.querySelector(
-            'textarea[data-save="fuel_explain"]'
-        );
+        const vacuumExplain =
+            document.querySelector(
+                'textarea[data-save="vacuum_explain"]'
+            );
 
 
-    const challenge1Complete =
-        !!(
-            vacuumPredict &&
-            vacuumReason?.value.trim() &&
-            vacuumObserve?.value.trim() &&
-            vacuumExplain?.value.trim()
-        );
+        // CHALLENGE 02：預測、觀察、解釋
+
+        const fuelPredict =
+            document.querySelector(
+                'input[name="fuel_predict"]:checked'
+            );
+
+        const fuelObserve =
+            document.querySelector(
+                'input[name="fuel_observe"]:checked'
+            );
+
+        const fuelExplain =
+            document.querySelector(
+                'textarea[data-save="fuel_explain"]'
+            );
+
+        // 檢查 CHALLENGE 01 三道題目
+
+        const challenge1Complete =
+            !!(
+                vacuumPredict &&
+                vacuumObserve &&
+                vacuumExplain?.value.trim()
+            );
 
 
-    const challenge2Complete =
-        !!(
-            fuelPredict?.value.trim() &&
-            fuelObserve?.value.trim() &&
-            fuelExplain?.value.trim()
-        );
+        // 檢查 CHALLENGE 02 三道題目
+
+        const challenge2Complete =
+            !!(
+                fuelPredict &&
+                fuelObserve &&
+                fuelExplain?.value.trim()
+            );
+
+        if (!challenge1Complete) {
+
+            return {
+
+                ok: false,
+
+                message:
+                    "請先完成 CHALLENGE 01 的三個步驟"
+
+            };
+
+        }
 
 
-    if (!challenge1Complete) {
+        if (
+            localStorage.getItem(
+                "energy_answer_saved_alpha_challenge_1"
+            ) !== "yes"
+        ) {
+
+            return {
+
+                ok: false,
+
+                message:
+                    "請先儲存 CHALLENGE 01 的答案"
+
+            };
+
+        }
+
+
+        if (!challenge2Complete) {
+
+            return {
+
+                ok: false,
+
+                message:
+                    "請先完成 CHALLENGE 02 的所有回答"
+
+            };
+
+        }
+
+
+        if (
+            localStorage.getItem(
+                "energy_answer_saved_alpha_challenge_2"
+            ) !== "yes"
+        ) {
+
+            return {
+
+                ok: false,
+
+                message:
+                    "請先儲存 CHALLENGE 02 的答案"
+
+            };
+
+        }
+
 
         return {
-            ok: false,
-            message: "請先完成 CHALLENGE 01 的所有回答"
+
+            ok: true
+
         };
+
     }
-
-
-    if (
-        localStorage.getItem(
-            "energy_answer_saved_alpha_challenge_1"
-        ) !== "yes"
-    ) {
-
-        return {
-            ok: false,
-            message: "請先儲存 CHALLENGE 01 的答案"
-        };
-    }
-
-
-    if (!challenge2Complete) {
-
-        return {
-            ok: false,
-            message: "請先完成 CHALLENGE 02 的所有回答"
-        };
-    }
-
-
-    if (
-        localStorage.getItem(
-            "energy_answer_saved_alpha_challenge_2"
-        ) !== "yes"
-    ) {
-
-        return {
-            ok: false,
-            message: "請先儲存 CHALLENGE 02 的答案"
-        };
-    }
-
-
-    return {
-        ok: true
-    };
-}
 
 // =========================
 // 最後學習整理
@@ -5820,35 +5854,76 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================================================
-   Alpha-E Challenge：儲存答案後才可完成
+   Alpha-E Challenge：新版 CHALLENGE 01
+   三個步驟完成並儲存後鎖定
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
+
+    // =========================================
+    // 取得頁面元件
+    // =========================================
+
     const challenge1SaveBtn =
-        document.getElementById("challenge1SaveBtn");
+        document.getElementById(
+            "challenge1SaveBtn"
+        );
 
     const challenge1Status =
-        document.getElementById("challenge1SaveStatus");
+        document.getElementById(
+            "challenge1SaveStatus"
+        );
+
+    const challenge1Review =
+        document.getElementById(
+            "challenge1Review"
+        );
+
+    const challenge2Review =
+        document.getElementById(
+            "challenge2Review"
+        );
+
+    const alphaQuickReviewContent =
+        document.getElementById(
+            "alphaQuickReviewContent"
+        );
 
     const challenge2SaveBtn =
-        document.getElementById("challenge2SaveBtn");
+        document.getElementById(
+            "challenge2SaveBtn"
+        );
 
     const challenge2Status =
-        document.getElementById("challenge2SaveStatus");
+        document.getElementById(
+            "challenge2SaveStatus"
+        );
 
     const completeBtn =
-        document.getElementById("alphaChallengeCompleteBtn");
+        document.getElementById(
+            "alphaChallengeCompleteBtn"
+        );
 
-    // 不是 Alpha-E challenge 頁就離開
+
+    // 不是 Alpha-E Challenge 頁面就離開
+
     if (
         !challenge1SaveBtn ||
+        !challenge1Status ||
         !challenge2SaveBtn ||
+        !challenge2Status ||
         !completeBtn
     ) {
+
         return;
+
     }
 
+
+    // =========================================
+    // localStorage 儲存狀態
+    // =========================================
 
     const challenge1SavedKey =
         "energy_answer_saved_alpha_challenge_1";
@@ -5856,72 +5931,51 @@ document.addEventListener("DOMContentLoaded", () => {
     const challenge2SavedKey =
         "energy_answer_saved_alpha_challenge_2";
 
+
+    // =========================================
+    // CHALLENGE 01：新版三題作答欄位
+    // =========================================
+
     const challenge1Fields =
         Array.from(
             document.querySelectorAll(`
-            input[name="vacuum_predict"],
-            textarea[data-save="vacuum_reason"],
-            textarea[data-save="vacuum_observe"],
-            textarea[data-save="vacuum_explain"]
-        `)
+
+                input[name="vacuum_predict"],
+                input[name="vacuum_observe"],
+                textarea[data-save="vacuum_explain"]
+
+            `)
         );
+
+    // =========================================
+    // CHALLENGE 02：新版三題作答欄位
+    // =========================================
 
     const challenge2Fields =
         Array.from(
             document.querySelectorAll(`
-            textarea[data-save="fuel_predict"],
-            textarea[data-save="fuel_observe"],
+
+            input[name="fuel_predict"],
+            input[name="fuel_observe"],
             textarea[data-save="fuel_explain"]
+
         `)
         );
 
-    if (
-        localStorage.getItem(
-            challenge1SavedKey
-        ) === "yes"
-    ) {
+    // =========================================
+    // 取得 CHALLENGE 01 的答案
+    // =========================================
 
-        lockAnswerFields(
-            challenge1Fields,
-            challenge1SaveBtn,
-            challenge1Status
-        );
-    }
+    function getChallenge1Answers() {
 
-
-    if (
-        localStorage.getItem(
-            challenge2SavedKey
-        ) === "yes"
-    ) {
-
-        lockAnswerFields(
-            challenge2Fields,
-            challenge2SaveBtn,
-            challenge2Status
-        );
-    }
-
-
-    // =====================================================
-    // CHALLENGE 01 是否都有回答
-    // =====================================================
-
-    function challenge1Complete() {
-
-        const selected =
+        const predict =
             document.querySelector(
                 'input[name="vacuum_predict"]:checked'
             );
 
-        const reason =
-            document.querySelector(
-                'textarea[data-save="vacuum_reason"]'
-            );
-
         const observe =
             document.querySelector(
-                'textarea[data-save="vacuum_observe"]'
+                'input[name="vacuum_observe"]:checked'
             );
 
         const explain =
@@ -5930,29 +5984,55 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-        return !!(
-            selected &&
-            reason?.value.trim() &&
-            observe?.value.trim() &&
-            explain?.value.trim()
-        );
+        return {
+
+            predict:
+                predict?.value || "",
+
+            observe:
+                observe?.value || "",
+
+            explain:
+                explain?.value.trim() || ""
+
+        };
+
     }
 
 
-    // =====================================================
-    // CHALLENGE 02 是否都有回答
-    // =====================================================
+    // =========================================
+    // CHALLENGE 01 是否完成三題
+    // =========================================
 
-    function challenge2Complete() {
+    function challenge1Complete() {
+
+        const answers =
+            getChallenge1Answers();
+
+        return !!(
+
+            answers.predict &&
+            answers.observe &&
+            answers.explain
+
+        );
+
+    }
+
+    // =========================================
+    // 取得 CHALLENGE 02 的答案
+    // =========================================
+
+    function getChallenge2Answers() {
 
         const predict =
             document.querySelector(
-                'textarea[data-save="fuel_predict"]'
+                'input[name="fuel_predict"]:checked'
             );
 
         const observe =
             document.querySelector(
-                'textarea[data-save="fuel_observe"]'
+                'input[name="fuel_observe"]:checked'
             );
 
         const explain =
@@ -5961,16 +6041,80 @@ document.addEventListener("DOMContentLoaded", () => {
             );
 
 
-        return !!(
-            predict?.value.trim() &&
-            observe?.value.trim() &&
-            explain?.value.trim()
-        );
+        return {
+
+            predict:
+                predict?.value || "",
+
+            observe:
+                observe?.value || "",
+
+            explain:
+                explain?.value.trim() || ""
+
+        };
+
     }
 
-    // =====================================================
-    // CHALLENGE 01 狀態
-    // =====================================================
+
+    // =========================================
+    // CHALLENGE 02 是否完成三題
+    // =========================================
+
+    function challenge2Complete() {
+
+        const answers =
+            getChallenge2Answers();
+
+        return !!(
+
+            answers.predict &&
+            answers.observe &&
+            answers.explain
+
+        );
+
+    }
+
+    // =========================================
+    // 兩項挑戰完成後才顯示 QUICK REVIEW
+    // =========================================
+
+    function updateAlphaQuickReview() {
+
+        if (!alphaQuickReviewContent) {
+
+            return;
+
+        }
+
+
+        const challenge1Saved =
+            localStorage.getItem(
+                challenge1SavedKey
+            ) === "yes";
+
+        const challenge2Saved =
+            localStorage.getItem(
+                challenge2SavedKey
+            ) === "yes";
+
+
+        const bothComplete =
+            challenge1Saved &&
+            challenge2Saved &&
+            challenge1Complete() &&
+            challenge2Complete();
+
+
+        alphaQuickReviewContent.hidden =
+            !bothComplete;
+
+    }
+
+    // =========================================
+    // CHALLENGE 01 顯示狀態
+    // =========================================
 
     function updateChallenge1Hint() {
 
@@ -5980,44 +6124,58 @@ document.addEventListener("DOMContentLoaded", () => {
             ) === "yes";
 
 
-        if (
-            saved &&
-            challenge1Complete()
-        ) {
+        if (saved && challenge1Complete()) {
+
+            lockAnswerFields(
+
+                challenge1Fields,
+                challenge1SaveBtn,
+                challenge1Status,
+
+                "CHALLENGE 01 已鎖定"
+
+            );
+            if (challenge1Review) {
+
+                challenge1Review.hidden = false;
+
+            }
+
+            updateAlphaQuickReview();
+
+            return;
+        }
+
+
+        if (challenge1Review) {
+
+            challenge1Review.hidden = true;
+
+        }
+
+
+        challenge1Status.classList.add(
+            "pending"
+        );
+
+
+        if (challenge1Complete()) {
 
             challenge1Status.textContent =
-                "答案已儲存 ✓";
-
-            challenge1Status.classList.remove(
-                "pending"
-            );
-
-        } else if (
-            challenge1Complete()
-        ) {
-
-            challenge1Status.textContent =
-                "已完成作答，請按「儲存答案」";
-
-            challenge1Status.classList.add(
-                "pending"
-            );
+                "已完成三個步驟，請按「儲存答案」";
 
         } else {
 
             challenge1Status.textContent =
                 "請先完成三個步驟的回答";
 
-            challenge1Status.classList.add(
-                "pending"
-            );
         }
+        updateAlphaQuickReview();
     }
 
-
-    // =====================================================
-    // CHALLENGE 02 狀態
-    // =====================================================
+    // =========================================
+    // CHALLENGE 02 顯示狀態
+    // =========================================
 
     function updateChallenge2Hint() {
 
@@ -6027,122 +6185,311 @@ document.addEventListener("DOMContentLoaded", () => {
             ) === "yes";
 
 
-        if (
-            saved &&
-            challenge2Complete()
-        ) {
+        if (saved && challenge2Complete()) {
 
-            challenge2Status.textContent =
-                "答案已儲存 ✓";
+            lockAnswerFields(
 
-            challenge2Status.classList.remove(
-                "pending"
+                challenge2Fields,
+                challenge2SaveBtn,
+                challenge2Status,
+
+                "CHALLENGE 02 已鎖定"
+
             );
 
-        } else if (
-            challenge2Complete()
-        ) {
+
+            // 顯示挑戰後整理
+
+            if (challenge2Review) {
+
+                challenge2Review.hidden =
+                    false;
+
+            }
+
+
+            updateAlphaQuickReview();
+
+            return;
+
+        }
+
+
+        // 尚未儲存前隱藏整理
+
+        if (challenge2Review) {
+
+            challenge2Review.hidden =
+                true;
+
+        }
+
+
+        challenge2Status.classList.add(
+            "pending"
+        );
+
+
+        if (challenge2Complete()) {
 
             challenge2Status.textContent =
-                "已完成作答，請按「儲存答案」";
-
-            challenge2Status.classList.add(
-                "pending"
-            );
+                "已完成三個步驟，請按「儲存答案」";
 
         } else {
 
             challenge2Status.textContent =
                 "請先完成三個步驟的回答";
 
-            challenge2Status.classList.add(
-                "pending"
-            );
         }
+
+
+        updateAlphaQuickReview();
+
     }
 
+    // =========================================
+    // CHALLENGE 01 作答時更新狀態
+    // =========================================
 
-    // =====================================================
-    // CHALLENGE 01 儲存
-    // =====================================================
+    challenge1Fields.forEach(field => {
+
+        field.addEventListener(
+            "change",
+            updateChallenge1Hint
+        );
+
+        field.addEventListener(
+            "input",
+            updateChallenge1Hint
+        );
+
+    });
+
+
+    // =========================================
+    // CHALLENGE 02 作答時更新狀態
+    // =========================================
+    challenge2Fields.forEach(field => {
+
+        field.addEventListener(
+            "change",
+            updateChallenge2Hint
+        );
+
+        field.addEventListener(
+            "input",
+            updateChallenge2Hint
+        );
+
+    });
+
+    // =========================================
+    // CHALLENGE 01 正式儲存
+    // =========================================
+
     challenge1SaveBtn.addEventListener(
+
         "click",
+
         () => {
+
+
+            // 避免同一組答案重複儲存
+
+            if (
+                localStorage.getItem(
+                    challenge1SavedKey
+                ) === "yes" &&
+                challenge1Complete()
+            ) {
+
+                updateChallenge1Hint();
+
+                return;
+
+            }
+
+
+            // 檢查三題是否都有回答
 
             if (!challenge1Complete()) {
 
                 challenge1Status.textContent =
-                    "請先完成所有問題再儲存";
+                    "請先完成三個步驟再儲存";
 
                 challenge1Status.classList.add(
                     "pending"
                 );
 
                 return;
+
             }
 
 
+            const answers =
+                getChallenge1Answers();
+
+
+            // 正式寫入三道題目的答案
+
             localStorage.setItem(
+
+                "energy_answer_vacuum_predict",
+
+                answers.predict
+
+            );
+
+
+            localStorage.setItem(
+
+                "energy_answer_vacuum_observe",
+
+                answers.observe
+
+            );
+
+
+            localStorage.setItem(
+
+                "energy_answer_vacuum_explain",
+
+                answers.explain
+
+            );
+
+
+            // 標記為正式儲存完成
+
+            localStorage.setItem(
+
                 challenge1SavedKey,
+
                 "yes"
+
             );
 
 
-            lockAnswerFields(
-                challenge1Fields,
-                challenge1SaveBtn,
-                challenge1Status,
-                "CHALLENGE 01 已鎖定"
-            );
+            // 鎖定答案並顯示挑戰後整理
+
+            updateChallenge1Hint();
 
         }
+
     );
 
-    // =====================================================
-    // CHALLENGE 02 儲存
-    // =====================================================
+
+    // =========================================
+    // CHALLENGE 02 正式儲存
+    // =========================================
+    // =========================================
+    // CHALLENGE 02 正式儲存
+    // =========================================
+
     challenge2SaveBtn.addEventListener(
+
         "click",
+
         () => {
+
+
+            // 避免同一組答案重複儲存
+
+            if (
+                localStorage.getItem(
+                    challenge2SavedKey
+                ) === "yes" &&
+                challenge2Complete()
+            ) {
+
+                updateChallenge2Hint();
+
+                return;
+
+            }
+
+
+            // 檢查三題是否完成
 
             if (!challenge2Complete()) {
 
                 challenge2Status.textContent =
-                    "請先完成所有問題再儲存";
+                    "請先完成三個步驟再儲存";
 
                 challenge2Status.classList.add(
                     "pending"
                 );
 
                 return;
+
             }
 
 
+            const answers =
+                getChallenge2Answers();
+
+
+            // 正式儲存預測題
+
             localStorage.setItem(
+
+                "energy_answer_fuel_predict",
+
+                answers.predict
+
+            );
+
+
+            // 正式儲存觀察題
+
+            localStorage.setItem(
+
+                "energy_answer_fuel_observe",
+
+                answers.observe
+
+            );
+
+
+            // 正式儲存解釋題
+
+            localStorage.setItem(
+
+                "energy_answer_fuel_explain",
+
+                answers.explain
+
+            );
+
+
+            // 標記正式儲存完成
+
+            localStorage.setItem(
+
                 challenge2SavedKey,
+
                 "yes"
+
             );
 
 
-            lockAnswerFields(
-                challenge2Fields,
-                challenge2SaveBtn,
-                challenge2Status,
-                "CHALLENGE 02 已鎖定"
-            );
+            // 鎖定答案並顯示挑戰後整理
+
+            updateChallenge2Hint();
 
         }
+
     );
 
-    // =====================================================
-    // 初始狀態
-    // =====================================================
+    // =========================================
+    // 頁面載入時還原儲存與鎖定狀態
+    // =========================================
 
     updateChallenge1Hint();
+
     updateChallenge2Hint();
 
 });
-
 /* =========================================================
    最後學習整理：三題一次正式提交
 ========================================================= */

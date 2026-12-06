@@ -7235,3 +7235,970 @@ input[type="radio"]:disabled {
         padding: 14px 16px;
     }
 }
+
+/* =========================================================
+   A2：Tokamak 核心教學重整
+========================================================= */
+
+
+/* =========================
+   電漿形成示意圖
+========================= */
+
+.tokamak-plasma-visual {
+    margin: 18px 0 10px;
+    padding: 16px;
+    border: 1px solid #e0e5eb;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+    .tokamak-plasma-visual svg {
+        display: block;
+        width: 100%;
+        max-width: 680px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+
+/* 電漿粒子圖例 */
+
+.tokamak-plasma-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 12px;
+}
+
+    .tokamak-plasma-legend > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #111111;
+        font-size: .95rem;
+    }
+
+    .tokamak-plasma-legend i {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-size: .9rem;
+        font-style: normal;
+        font-weight: 800;
+    }
+
+.tokamak-positive-dot {
+    background: #d97770;
+}
+
+.tokamak-negative-dot {
+    background: #549e88;
+}
+
+
+/* 圖片下方的說明 */
+
+.tokamak-diagram-caption {
+    display: block;
+    margin: 10px 0 14px;
+    color: #6b7280;
+    font-size: .78rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================
+   三個核融合環境條件
+========================= */
+
+.tokamak-core-condition-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.tokamak-core-condition-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e0e5eb;
+    border-radius: 14px;
+    border-top: 4px solid #978caf;
+    background: #ffffff;
+}
+
+    .tokamak-core-condition-card > span {
+        display: block;
+        margin-bottom: 4px;
+        color: #6b7280;
+        font-size: .74rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+    }
+
+    .tokamak-core-condition-card h4 {
+        margin-bottom: 12px;
+        color: #111827;
+        font-size: 1.3rem;
+        font-weight: 800;
+    }
+
+
+    /* 高溫主題色 */
+
+    .tokamak-core-condition-card.condition-heat {
+        border-top-color: #d97770;
+    }
+
+.condition-heat .condition-main-point {
+    color: #ad5249;
+}
+
+
+/* 真空主題色 */
+
+.tokamak-core-condition-card.condition-vacuum {
+    border-top-color: #3f8fb5;
+}
+
+.condition-vacuum .condition-main-point {
+    color: #317ea4;
+}
+
+
+/* 磁場主題色 */
+
+.tokamak-core-condition-card.condition-magnetic {
+    border-top-color: #7c83d8;
+}
+
+.condition-magnetic .condition-main-point {
+    color: #5f5fa8;
+}
+
+
+/* 三種條件的圖解 */
+
+.tokamak-condition-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 135px;
+    margin-bottom: 14px;
+    padding: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+    .tokamak-condition-visual svg {
+        display: block;
+        width: 100%;
+        max-width: 250px;
+        height: auto;
+    }
+
+
+/* 三個條件的核心文字 */
+
+.condition-main-point {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+.tokamak-core-condition-card p {
+    margin: 0;
+    color: #111111;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   核心重點提示
+========================= */
+
+.tokamak-core-note {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-left: 4px solid #978caf;
+    border-radius: 8px;
+    background: #f5f3fa;
+    color: #111827;
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+    .tokamak-core-note strong {
+        color: #5f518b;
+        font-weight: 800;
+    }
+
+
+/* =========================
+   雜質與能量損失
+========================= */
+
+.tokamak-impurity-card {
+    grid-column: 1 / -1;
+    border-color: #dce3eb;
+    background: #f7fafc;
+}
+
+.tokamak-impurity-flow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+    .tokamak-impurity-flow span {
+        padding: 13px 16px;
+        border: 1px solid #dce3eb;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #111827;
+        font-size: .98rem;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    .tokamak-impurity-flow b {
+        color: #8a939b;
+        font-size: 1.2rem;
+    }
+
+
+/* =========================
+   全球研究案例：延伸閱讀
+========================= */
+
+.tokamak-extra-reading {
+    overflow: hidden;
+}
+
+    .tokamak-extra-reading > summary {
+        cursor: pointer;
+        padding: 12px 4px;
+        color: #111827;
+        font-size: 1.05rem;
+        font-weight: 800;
+    }
+
+    .tokamak-extra-reading[open] > summary {
+        margin-bottom: 16px;
+        border-bottom: 1px solid #dce3eb;
+    }
+
+    .tokamak-extra-reading > summary::marker {
+        color: #28798a;
+    }
+
+
+/* 再想一下：允許較長文字自動換行 */
+
+.tokamak-think-note p {
+    white-space: normal;
+}
+
+    .tokamak-think-note p + p {
+        margin-top: 8px;
+    }
+
+
+/* =========================
+   平板橫向
+========================= */
+
+@media (max-width: 1100px) {
+
+    .tokamak-core-condition-grid {
+        gap: 10px;
+    }
+
+    .tokamak-core-condition-card {
+        padding: 14px;
+    }
+
+    .tokamak-condition-visual {
+        min-height: 105px;
+    }
+}
+
+
+/* =========================
+   平板直向及手機
+========================= */
+
+@media (max-width: 850px) {
+
+    .tokamak-core-condition-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tokamak-condition-visual {
+        min-height: 0;
+    }
+
+    .tokamak-plasma-visual {
+        padding: 8px;
+    }
+
+    .tokamak-impurity-flow {
+        flex-direction: column;
+    }
+
+        .tokamak-impurity-flow span {
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .tokamak-impurity-flow b {
+            transform: rotate(90deg);
+        }
+}
+
+/* 觀察重點：項目內的粗體文字維持同行 */
+
+.learning-point-list li strong {
+    display: inline;
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   A3：Alpha-E Challenge 01 教學重整
+========================================================= */
+
+
+/* =========================
+   Alpha-E 裝置介紹
+========================= */
+
+.alpha-experiment-overview {
+    margin-bottom: 42px;
+    padding: 26px;
+    border: 1px solid #e2e7ec;
+    border-radius: 18px;
+    background: #ffffff;
+}
+
+    .alpha-experiment-overview > .eyebrow {
+        color: #8a939b;
+    }
+
+    .alpha-experiment-overview > h3 {
+        margin-bottom: 8px;
+        color: #111827;
+        font-size: 1.4rem;
+    }
+
+    .alpha-experiment-overview > p {
+        color: #111111;
+        font-size: 1rem;
+        line-height: 1.85;
+    }
+
+
+/* 三個學習階段 */
+
+.alpha-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.alpha-overview-card {
+    padding: 20px;
+    border: 1px solid #e2e7ec;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+    .alpha-overview-card > span {
+        display: block;
+        margin-bottom: 5px;
+        color: #28798a;
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+    }
+
+    .alpha-overview-card h4 {
+        margin-bottom: 8px;
+        color: #111827;
+        font-size: 1.1rem;
+    }
+
+    .alpha-overview-card p {
+        color: #111111;
+        font-size: .96rem;
+        line-height: 1.8;
+    }
+
+.alpha-overview-note {
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-left: 3px solid #63daf4;
+    border-radius: 8px;
+    background: #f0f8fb;
+    color: #111827;
+    font-size: .95rem;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   Challenge 01 作答區
+========================= */
+
+.alpha-vacuum-challenge
+.activity-steps {
+    align-items: stretch;
+}
+
+.alpha-vacuum-challenge
+.activity-step {
+    min-width: 0;
+}
+
+    .alpha-vacuum-challenge
+    .activity-step > h4 {
+        font-size: 1.05rem;
+        line-height: 1.8;
+    }
+
+.alpha-vacuum-challenge
+.choice {
+    cursor: pointer;
+    line-height: 1.7;
+}
+
+.alpha-predict-note,
+.alpha-simple-answer-note {
+    margin-top: 12px;
+    color: #6b7280;
+    font-size: .86rem;
+    line-height: 1.7;
+}
+
+
+/* =========================
+   真空操作的三個步驟
+========================= */
+
+.alpha-vacuum-operation-list {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0;
+}
+
+.alpha-operation-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #e0e5eb;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+    .alpha-operation-item > b {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #e3f1f5;
+        color: #28798a;
+        font-size: .9rem;
+    }
+
+    .alpha-operation-item strong {
+        display: block;
+        color: #111827;
+        font-size: .95rem;
+    }
+
+    .alpha-operation-item small {
+        display: block;
+        color: #4b5563;
+        font-size: .85rem;
+    }
+
+
+/* =========================
+   觀察重點
+========================= */
+
+.alpha-observe-note {
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid #ead9a6;
+    border-radius: 10px;
+    background: #fff9e9;
+}
+
+    .alpha-observe-note > strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #8a6514;
+    }
+
+    .alpha-observe-note p {
+        margin-top: 6px;
+        color: #111111;
+        font-size: .93rem;
+        line-height: 1.8;
+    }
+
+.alpha-vacuum-open-btn {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.alpha-observe-question {
+    margin-top: 22px;
+}
+
+    .alpha-observe-question h4 {
+        margin-bottom: 8px;
+        color: #111827;
+        font-size: 1.03rem;
+        line-height: 1.75;
+    }
+
+
+/* =========================
+   簡答題的作答引導
+========================= */
+
+.alpha-answer-guide {
+    margin-top: 12px;
+    padding: 13px 14px;
+    border: 1px solid #dce9ee;
+    border-radius: 10px;
+    background: #f3f9fb;
+}
+
+    .alpha-answer-guide strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #28798a;
+        font-size: .94rem;
+    }
+
+    .alpha-answer-guide p {
+        color: #111111;
+        font-size: .93rem;
+        line-height: 1.8;
+    }
+
+.alpha-vacuum-challenge
+textarea[data-save="vacuum_explain"] {
+    min-height: 130px;
+    margin-top: 14px;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+
+/* =========================
+   CHALLENGE 01 挑戰後整理
+========================= */
+
+.alpha-vacuum-review {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid #d8e6df;
+    border-radius: 16px;
+    background: #f5faf7;
+}
+
+
+    /* 尚未儲存前不顯示整理內容 */
+
+    .alpha-vacuum-review[hidden] {
+        display: none !important;
+    }
+
+
+    .alpha-vacuum-review > .eyebrow {
+        color: #548d73;
+    }
+
+    .alpha-vacuum-review > h3 {
+        margin-bottom: 8px;
+        color: #111827;
+        font-size: 1.25rem;
+    }
+
+    .alpha-vacuum-review > p {
+        color: #111111;
+        font-size: 1rem;
+        line-height: 1.85;
+    }
+
+
+/* =========================
+   真空概念整理流程
+========================= */
+
+.alpha-vacuum-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+    .alpha-vacuum-flow > span {
+        padding: 12px 16px;
+        border: 1px solid #d5e4da;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #111827;
+        font-size: .98rem;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    .alpha-vacuum-flow > b {
+        color: #8a939b;
+        font-size: 1.2rem;
+    }
+
+.alpha-vacuum-key-note {
+    padding: 14px 16px;
+    border-left: 4px solid #659486;
+    border-radius: 8px;
+    background: #eaf4ee;
+    color: #111827;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   平均自由徑：選讀
+========================= */
+
+.alpha-vacuum-extra {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+    .alpha-vacuum-extra > summary {
+        cursor: pointer;
+        color: #28798a;
+        font-size: .98rem;
+        font-weight: 800;
+    }
+
+    .alpha-vacuum-extra p {
+        margin-top: 10px;
+        color: #111111;
+        font-size: .93rem;
+        line-height: 1.85;
+    }
+
+
+/* =========================
+   平板與手機版
+========================= */
+
+@media (max-width: 980px) {
+
+    .alpha-overview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .alpha-overview-card {
+        padding: 14px;
+    }
+
+    .alpha-vacuum-challenge
+    .activity-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .alpha-experiment-overview {
+        padding: 18px;
+    }
+
+    .alpha-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .alpha-vacuum-review {
+        padding: 18px;
+    }
+
+    .alpha-vacuum-flow {
+        flex-direction: column;
+    }
+
+        .alpha-vacuum-flow > span {
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .alpha-vacuum-flow > b {
+            transform: rotate(90deg);
+        }
+}
+
+/* =========================================================
+   A4：Alpha-E Challenge 02 教學重整
+========================================================= */
+
+
+/* =========================
+   Challenge 02 作答區
+========================= */
+
+.alpha-fusion-challenge .activity-steps {
+    align-items: stretch;
+}
+
+.alpha-fusion-challenge .activity-step {
+    min-width: 0;
+}
+
+    .alpha-fusion-challenge .activity-step > h4 {
+        font-size: 1.05rem;
+        line-height: 1.8;
+    }
+
+.alpha-fusion-challenge .choice {
+    cursor: pointer;
+    line-height: 1.7;
+}
+
+.alpha-fusion-challenge
+textarea[data-save="fuel_explain"] {
+    min-height: 130px;
+    margin-top: 14px;
+    font-size: 1rem;
+    line-height: 1.75;
+}
+
+
+/* =========================
+   核融合反應示意圖
+========================= */
+
+.alpha-fusion-visual {
+    margin: 20px 0 10px;
+    padding: 16px;
+    border: 1px solid #dce3eb;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+    .alpha-fusion-visual svg {
+        display: block;
+        width: 100%;
+        max-width: 760px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+
+/* =========================
+   質子與中子圖例
+========================= */
+
+.alpha-fusion-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-top: 12px;
+}
+
+    .alpha-fusion-legend > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #111111;
+        font-size: .95rem;
+    }
+
+    .alpha-fusion-legend i {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+        border-radius: 50%;
+    }
+
+.alpha-proton-dot {
+    background: #d97770;
+}
+
+.alpha-neutron-dot {
+    background: #779bbd;
+}
+
+.alpha-fusion-caption {
+    display: block;
+    margin: 10px 0 18px;
+    color: #6b7280;
+    font-size: .8rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* =========================
+   四個核心概念
+========================= */
+
+.alpha-fusion-concept-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.alpha-fusion-concept-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+    .alpha-fusion-concept-card > span {
+        display: block;
+        margin-bottom: 5px;
+        color: #28798a;
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+    }
+
+    .alpha-fusion-concept-card h4 {
+        margin-bottom: 8px;
+        color: #111827;
+        font-size: 1.1rem;
+    }
+
+    .alpha-fusion-concept-card p {
+        color: #111111;
+        font-size: .96rem;
+        line-height: 1.8;
+    }
+
+
+/* =========================
+   核融合反應式
+========================= */
+
+.alpha-fusion-equation {
+    margin: 18px 0;
+    padding: 18px;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: center;
+}
+
+    .alpha-fusion-equation strong {
+        display: block;
+        color: #28798a;
+        font-size: clamp(1.2rem, 3vw, 1.65rem);
+        line-height: 1.5;
+    }
+
+    .alpha-fusion-equation small {
+        display: block;
+        margin-top: 6px;
+        color: #6b7280;
+        font-size: .85rem;
+        line-height: 1.7;
+    }
+
+
+/* =========================
+   挑戰後整理顯示控制
+========================= */
+
+.alpha-fusion-review[hidden],
+#alphaQuickReviewContent[hidden] {
+    display: none !important;
+}
+
+
+/* =========================
+   已鎖定選項
+========================= */
+
+.alpha-vacuum-challenge
+.choice:has(input:disabled),
+.alpha-fusion-challenge
+.choice:has(input:disabled) {
+    cursor: default;
+}
+
+
+/* =========================
+   平板版
+========================= */
+
+@media (max-width: 980px) {
+
+    .alpha-fusion-challenge .activity-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================
+   手機版
+========================= */
+
+@media (max-width: 700px) {
+
+    .alpha-fusion-concept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .alpha-fusion-concept-card {
+        padding: 16px;
+    }
+
+    .alpha-fusion-visual {
+        padding: 8px;
+    }
+
+    .alpha-fusion-equation {
+        padding: 14px;
+    }
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>臺灣能源互動電子書｜學生學習版</title>
-  <link rel="stylesheet" href="student-learning.css?v=28">
+  <link rel="stylesheet" href="student-learning.css?v=29">
 </head>
 <body class="home-page">
     <nav>
@@ -206,8 +206,26 @@
                 </article>
 
                 <article class="activity-card">
-                    <h3>你目前覺得核融合和火力發電最大的不同可能是什麼？</h3>
-                    <textarea data-save="start_q2" placeholder="用自己的話寫下目前的想法就可以……"></textarea>
+
+                    <h3>
+                        你目前認為核融合與火力發電，
+                        在取得能量的方式上可能有什麼不同？
+                    </h3>
+
+                    <div class="reflection-guide">
+
+                        <strong>可以從這個方向思考：</strong>
+
+                        <p>
+                            想想看，你目前對這兩種技術的認識是什麼？
+                            如果還不清楚，也可以寫下自己不確定的地方。
+                        </p>
+
+                    </div>
+
+                    <textarea data-save="start_q2"
+                              placeholder="我目前認為……／我還不確定……"></textarea>
+
                 </article>
             </div>
 
@@ -820,22 +838,33 @@
                         </span>
                     </div>
 
-                    <h3>如果只能用一句話，你會怎麼比較這五種發電方式？</h3>
-                    <p>
-                        <strong>不用逐一介紹五種能源。</strong>
-                        請選擇一個你認為最重要的比較角度，
-                        用一句話整理自己的發現。
-                    </p>
+                    <h3>
+                        學完五種發電方式後，
+                        你發現它們有哪些共同點或不同之處？
+                    </h3>
 
                     <p>
-                        <strong>可以從這些方向思考：</strong>
-                        能源來源、能量轉換、自然條件，
-                        或不同發電方式在供電系統中的角色。
+                        不需要逐一介紹五種發電方式。
+                        選擇你最有印象的一個比較角度，
+                        用一至兩句話寫下自己的發現即可。
                     </p>
 
-                    <textarea data-save="discover_reflection"
-                              id="discoverReflection"
-                              placeholder="例如：我發現雖然五種能源來源不同，但……"></textarea>
+                    <div class="reflection-guide">
+
+                        <strong>選擇一個方向思考：</strong>
+
+                        <ul>
+                            <li>它們的能量分別從哪裡來？</li>
+                            <li>它們產生電能的方式有什麼異同？</li>
+                            <li>哪些自然條件會影響發電？</li>
+                            <li>如何配合不同時間的用電需求？</li>
+                        </ul>
+
+                    </div>
+
+<textarea data-save="discover_reflection"
+          id="discoverReflection"
+          placeholder="我發現……與……的共同點／不同之處是……"></textarea>
 
                     <div class="discover-answer-actions">
                         <button type="button"
@@ -1589,6 +1618,6 @@
         <p>本網站為教育與學術用途開發。</p>
     </footer>
 
-    <script src="student-learning.js?v=28"></script>
+    <script src="student-learning.js?v=29"></script>
 </body>
 </html>

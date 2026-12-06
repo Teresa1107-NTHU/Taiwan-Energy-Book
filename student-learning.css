@@ -8532,3 +8532,85 @@ textarea[data-save="fuel_explain"] {
         padding: 18px;
     }
 }
+
+/* =========================================================
+   B3：開放式問題與延伸思考引導
+========================================================= */
+
+
+/* =========================
+   首頁開放式問題引導
+========================= */
+
+.reflection-guide {
+    margin: 12px 0 16px;
+    padding: 13px 15px;
+    border: 1px solid #dce6ed;
+    border-left: 3px solid #6496aa;
+    border-radius: 8px;
+    background: #f4f8fb;
+}
+
+    .reflection-guide > strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #386579;
+        font-size: .9rem;
+        font-weight: 700;
+    }
+
+    .reflection-guide p {
+        margin: 0;
+        color: #475569;
+        font-size: .93rem;
+        line-height: 1.8;
+    }
+
+    .reflection-guide ul {
+        margin: 6px 0 0;
+        padding-left: 1.4em;
+        color: #475569;
+        font-size: .93rem;
+        line-height: 1.9;
+    }
+
+    .reflection-guide li + li {
+        margin-top: 3px;
+    }
+
+
+/* =========================
+   各能源頁面的延伸思考提示
+========================= */
+
+.think-note .think-direction {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-top: 1px dashed #d9dfe5;
+    color: #64748b;
+    font-size: .9rem;
+    line-height: 1.75;
+    white-space: normal;
+}
+
+    .think-note .think-direction strong {
+        display: inline;
+        color: #386579;
+        font-weight: 700;
+    }
+
+
+/* =========================
+   平板及手機
+========================= */
+
+@media (max-width: 700px) {
+
+    .reflection-guide {
+        padding: 11px 12px;
+    }
+
+    .think-note .think-direction {
+        padding: 8px 10px;
+    }
+}

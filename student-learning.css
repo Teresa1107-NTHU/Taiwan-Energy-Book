@@ -8202,3 +8202,333 @@ textarea[data-save="fuel_explain"] {
         padding: 14px;
     }
 }
+
+/* =========================================================
+   A6：最後能源學習整理
+========================================================= */
+
+.final-review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+
+    /* =========================
+   問題卡片
+========================= */
+
+    .final-review-grid .reflection-card {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 22px;
+    }
+
+
+/* 題號 */
+
+.final-review-number {
+    display: block;
+    margin-bottom: 6px;
+    color: #64748b;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+
+/* 題目標題 */
+
+.final-review-grid .reflection-card h3 {
+    margin: 0 0 12px;
+    color: #111827;
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+
+/* =========================
+   能源主題標籤
+========================= */
+
+.final-review-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+    .final-review-topics > span {
+        padding: 4px 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: .78rem;
+        font-weight: 600;
+    }
+
+
+/* =========================
+   題目內容
+========================= */
+
+.final-review-grid .final-review-question {
+    margin: 0 0 16px;
+    color: #1f2937;
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+
+/* =========================
+   思考方向
+========================= */
+
+.final-review-hint {
+    margin-top: auto;
+    padding: 12px 14px;
+    border: 1px solid #dce6ed;
+    border-left: 3px solid #6496aa;
+    border-radius: 8px;
+    background: #f4f8fb;
+}
+
+    .final-review-hint > strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #386579;
+        font-size: .85rem;
+    }
+
+.final-review-grid .final-review-hint p {
+    margin: 0;
+    color: #475569;
+    font-size: .88rem;
+    line-height: 1.75;
+}
+
+
+/* =========================
+   回顧學習內容
+========================= */
+
+.final-review-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 16px;
+}
+
+    .final-review-links > span {
+        color: #64748b;
+        font-size: .78rem;
+    }
+
+    .final-review-links > a {
+        padding: 4px 8px;
+        border: 1px solid #dce5ed;
+        border-radius: 6px;
+        color: #386579;
+        background: #ffffff;
+        font-size: .78rem;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .final-review-links > a:hover {
+            background: #eaf4f8;
+        }
+
+
+/* =========================
+   作答欄位
+========================= */
+
+.final-review-answer-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #334155;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.final-review-grid textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #d9e1e8;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: .95rem;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+    .final-review-grid textarea::placeholder {
+        color: #8491a0;
+    }
+
+    .final-review-grid textarea:focus {
+        outline: none;
+        border-color: #6496aa;
+        box-shadow: 0 0 0 3px rgba(100, 150, 170, .12);
+    }
+
+
+    /* 已正式儲存 */
+
+    .final-review-grid textarea:disabled {
+        background: #f1f5f9;
+        color: #64748b;
+        cursor: not-allowed;
+    }
+
+
+/* =========================
+   RWD
+========================= */
+
+@media (max-width: 980px) {
+
+    .final-review-grid {
+        grid-template-columns: 1fr;
+    }
+
+        .final-review-grid .reflection-card {
+            padding: 18px;
+        }
+
+    .final-review-hint {
+        margin-top: 0;
+    }
+
+    .final-review-grid textarea {
+        min-height: 110px;
+    }
+}
+
+/* =========================================================
+   A7：能量轉換與電力調度
+========================================================= */
+
+.energy-system-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.energy-system-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #dfe5e8;
+    border-radius: 15px;
+    background: #ffffff;
+}
+
+.energy-system-number {
+    display: block;
+    margin-bottom: 8px;
+    color: #28798a;
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .07em;
+}
+
+.energy-system-card h4 {
+    margin-bottom: 12px;
+    color: #111827;
+    font-size: 1.08rem;
+    line-height: 1.5;
+}
+
+.energy-system-card p {
+    margin-bottom: 12px;
+    color: #111111;
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+
+/* 能量流程 */
+
+.energy-system-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 4px 0 14px;
+    padding: 15px 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+    .energy-system-flow span {
+        padding: 7px 10px;
+        border: 1px solid #dce5eb;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #334155;
+        font-size: .84rem;
+        font-weight: 800;
+    }
+
+    .energy-system-flow b {
+        color: #64748b;
+    }
+
+
+/* 能量損失說明 */
+
+.energy-system-loss {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff5e7;
+    color: #8a5e28;
+    font-size: .84rem;
+    text-align: center;
+}
+
+
+/* 核心概念 */
+
+.energy-system-takeaway {
+    margin-top: auto;
+    padding: 12px 14px;
+    border-left: 3px solid #63b4c7;
+    border-radius: 8px;
+    background: #f3fafc;
+    color: #174f5c;
+    font-size: .88rem;
+    line-height: 1.8;
+}
+
+    .energy-system-takeaway strong {
+        display: block;
+        margin-bottom: 3px;
+    }
+
+
+/* 平板與手機 */
+
+@media (max-width: 900px) {
+
+    .energy-system-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .energy-system-card {
+        padding: 18px;
+    }
+}

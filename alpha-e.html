@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alpha-E 互動教學系統｜臺灣能源互動電子書</title>
-  <link rel="stylesheet" href="alpha-e.css?v=19">
+  <link rel="stylesheet" href="alpha-e.css?v=20">
 </head>
 <body>
     <nav>
@@ -206,11 +206,25 @@
 
         </div>
 
+        <div class="alpha-learning-stage">
+
+            <span data-i18n="learning_stage_label">
+                目前學習階段
+            </span>
+
+            <strong id="alphaLearningStage">
+                01｜準備實驗環境
+            </strong>
+
+        </div>
+
         <div class="alpha-action-guide"
              id="alphaActionGuide">
 
             <div class="alpha-action-current">
-                <span>現在請做</span>
+                <span data-i18n="action_current_label">
+                    現在請做
+                </span>
 
                 <strong id="alphaCurrentAction">
                     開啟系統電源（Power On）
@@ -218,12 +232,40 @@
             </div>
 
             <div class="alpha-action-next">
-                <span>完成後</span>
+                <span data-i18n="action_next_label">
+                    完成後
+                </span>
 
                 <strong id="alphaNextAction">
                     啟動前級真空泵（Rough Pump）
                 </strong>
             </div>
+
+        </div>
+
+        <div class="alpha-learning-observation">
+
+            <div class="alpha-observation-text">
+
+                <strong data-i18n="observation_label">
+                    👀 現在應該觀察什麼？
+                </strong>
+
+                <p id="alphaObservationText">
+                    開啟電源後，觀察哪些設備可以開始操作。
+                </p>
+
+            </div>
+
+            <a id="vacuumReturnChallenge"
+               class="alpha-challenge-return"
+               href="alpha-e-student-activity.html"
+               data-i18n="return_challenge1"
+               hidden>
+
+                返回 Challenge 01 作答
+
+            </a>
 
         </div>
 
@@ -1045,6 +1087,93 @@
             </p>
         </div>
 
+        <!-- =========================================
+         核融合動畫：觀察引導
+    ========================================== -->
+
+        <div class="fusion-learning-guide">
+
+            <div class="fusion-learning-heading">
+
+                <span>REACTION GUIDE</span>
+
+                <h3 data-i18n="fusion_guide_title">
+                    核融合反應中，可以觀察什麼？
+                </h3>
+
+                <p data-i18n="fusion_guide_intro">
+                    這段動畫呈現質子與硼-11 原子核的反應。
+                    請注意反應前後的粒子變化，
+                    不需要記住所有中間反應的名稱。
+                </p>
+
+            </div>
+
+
+            <div class="fusion-learning-steps">
+
+                <article class="fusion-learning-step current"
+                         data-reaction-phase="before">
+
+                    <span>01</span>
+
+                    <div>
+
+                        <strong data-i18n="fusion_phase_before">
+                            反應前
+                        </strong>
+
+                        <small data-i18n="fusion_phase_before_short">
+                            粒子接近
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+                <article class="fusion-learning-step"
+                         data-reaction-phase="during">
+
+                    <span>02</span>
+
+                    <div>
+
+                        <strong data-i18n="fusion_phase_during">
+                            反應中
+                        </strong>
+
+                        <small data-i18n="fusion_phase_during_short">
+                            原子核變化
+                        </small>
+
+                    </div>
+
+                </article>
+
+
+                <article class="fusion-learning-step"
+                         data-reaction-phase="after">
+
+                    <span>03</span>
+
+                    <div>
+
+                        <strong data-i18n="fusion_phase_after">
+                            反應後
+                        </strong>
+
+                        <small data-i18n="fusion_phase_after_short">
+                            觀察反應結果
+                        </small>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
 
         <!-- Fusion HTML 操作面板 -->
         <div class="fusion-control-panel">
@@ -1165,6 +1294,38 @@
 
         </div>
 
+        <!-- =========================================
+         與 Unity 動畫同步的教學解說
+    ========================================== -->
+
+        <div class="fusion-live-explanation">
+
+            <div class="fusion-live-heading">
+
+                <span data-i18n="fusion_live_label">
+                    目前動畫解說
+                </span>
+
+                <strong id="fusionLiveTitle">
+                    準備觀察核融合反應
+                </strong>
+
+            </div>
+
+            <p id="fusionLiveDescription">
+                完成前面的實驗準備後，
+                就能開始觀察質子與硼-11 的核融合反應。
+            </p>
+
+            <p class="fusion-live-observation"
+               id="fusionLiveObservation">
+
+                請注意反應開始前的兩種粒子。
+
+            </p>
+
+        </div>
+
         <!-- =====================================================
          Fusion Complete Result
     ===================================================== -->
@@ -1182,58 +1343,109 @@
             </span>
 
             <h3 data-i18n="fusion_complete">
-                Fusion Complete
+                核融合反應模擬完成
             </h3>
 
             <div class="fusion-result-equation">
                 p + ¹¹B → 3α
             </div>
 
+            <p class="fusion-equation-description"
+               data-i18n="fusion_equation_description">
+
+                質子 ＋ 硼-11 → 三個 α 粒子
+
+            </p>
+
             <div class="fusion-result-grid">
 
                 <div>
+
                     <span data-i18n="total_energy">
-                        Total Energy Released
+                        反應釋放能量
                     </span>
+
                     <strong>8.68 MeV</strong>
+
+                    <small data-i18n="fusion_energy_meaning">
+                        這是此核反應的能量釋放值，
+                        不需要背誦或換算。
+                    </small>
+
                 </div>
 
+
                 <div>
+
                     <span data-i18n="reaction_products">
-                        Reaction Products
+                        反應產物
                     </span>
 
                     <strong data-i18n="alpha_particles">
-                        3 × α particles
+                        3 個 α 粒子
                     </strong>
+
+                    <small data-i18n="fusion_products_meaning">
+                        每個 α 粒子都是一個氦-4 原子核。
+                    </small>
+
                 </div>
 
             </div>
 
             <p data-i18n="fusion_result_desc">
-                質子與硼-11 發生核融合反應後，最終產生三個 α 粒子並釋放能量。
+
+                質子與硼-11 發生核融合反應後，
+                最終形成三個 α 粒子。
+                反應前後的靜止質量差所對應的能量，
+                主要由反應產物的動能帶走。
+
             </p>
 
-            <p class="fusion-return-hint">
-                已完成反應觀察。
-                你可以選擇「重新播放反應」再次觀看，
-                或按下「返回 Alpha-E」回到操作面板。
+            <div class="fusion-simulation-note"
+                 data-i18n="fusion_simulation_note">
+
+                本畫面為核融合反應的教學模擬，
+                不代表實際裝置已達成淨能量增益或發電。
+
+            </div>
+
+            <p class="fusion-return-hint"
+               data-i18n="fusion_return_hint">
+
+                已完成反應觀察！
+                如果你正在進行 Challenge 02，
+                現在可以返回學習挑戰頁回答問題。
+
             </p>
 
             <div class="fusion-result-actions">
 
+                <a class="fusion-challenge-btn"
+                   href="alpha-e-student-activity.html"
+                   data-i18n="return_challenge2">
+
+                    返回 Challenge 02 作答
+
+                </a>
+
+
                 <button id="fusionReplay"
                         data-i18n="replay">
-                    Replay Reaction
+
+                    重新播放反應
+
                 </button>
+
 
                 <button id="returnAlpha"
                         data-i18n="return_alpha">
-                    Return to Alpha-E
+
+                    返回 Alpha-E
+
                 </button>
 
             </div>
-
         </div>
 
     </section>
@@ -1252,7 +1464,7 @@
 
 </footer>
 
-<script src="alpha-e.js?v=19"></script>
+<script src="alpha-e.js?v=20"></script>
 
 </body>
 

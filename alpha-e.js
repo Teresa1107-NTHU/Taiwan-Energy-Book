@@ -983,6 +983,131 @@ const translations = {
     }
 };
 
+/* =========================================================
+   A5 + B2：新增教學文字翻譯
+========================================================= */
+
+Object.assign(translations.zh, {
+
+    learning_stage_label: "目前學習階段",
+
+    action_current_label: "現在請做",
+
+    action_next_label: "完成後",
+
+    observation_label: "👀 現在應該觀察什麼？",
+
+    return_challenge1: "返回 Challenge 01 作答",
+
+    return_challenge2: "返回 Challenge 02 作答",
+
+    fusion_guide_title:
+        "核融合反應中，可以觀察什麼？",
+
+    fusion_guide_intro:
+        "這段動畫呈現質子與硼-11 原子核的反應。請注意反應前後的粒子變化，不需要記住所有中間反應的名稱。",
+
+    fusion_phase_before: "反應前",
+
+    fusion_phase_before_short: "粒子接近",
+
+    fusion_phase_during: "反應中",
+
+    fusion_phase_during_short: "原子核變化",
+
+    fusion_phase_after: "反應後",
+
+    fusion_phase_after_short: "觀察反應結果",
+
+    fusion_live_label: "目前動畫解說",
+
+    fusion_complete: "核融合反應模擬完成",
+
+    total_energy: "反應釋放能量",
+
+    alpha_particles: "3 個 α 粒子",
+
+    fusion_equation_description:
+        "質子 ＋ 硼-11 → 三個 α 粒子",
+
+    fusion_energy_meaning:
+        "這是此核反應的能量釋放值，不需要背誦或換算。",
+
+    fusion_products_meaning:
+        "每個 α 粒子都是一個氦-4 原子核。",
+
+    fusion_result_desc:
+        "質子與硼-11 發生核融合反應後，最終形成三個 α 粒子。反應前後的靜止質量差所對應的能量，主要由反應產物的動能帶走。",
+
+    fusion_simulation_note:
+        "本畫面為核融合反應的教學模擬，不代表實際裝置已達成淨能量增益或發電。",
+
+    fusion_return_hint:
+        "已完成反應觀察！如果你正在進行 Challenge 02，現在可以返回學習挑戰頁回答問題。"
+
+});
+
+
+Object.assign(translations.en, {
+
+    learning_stage_label: "LEARNING STAGE",
+
+    action_current_label: "DO NOW",
+
+    action_next_label: "NEXT",
+
+    observation_label: "What should you observe?",
+
+    return_challenge1: "Return to Challenge 01",
+
+    return_challenge2: "Return to Challenge 02",
+
+    fusion_guide_title:
+        "What should you observe during fusion?",
+
+    fusion_guide_intro:
+        "This animation demonstrates a proton reacting with boron-11. Observe the particles before and after the reaction. You do not need to memorize every intermediate stage.",
+
+    fusion_phase_before: "Before",
+
+    fusion_phase_before_short: "Particle approach",
+
+    fusion_phase_during: "During",
+
+    fusion_phase_during_short: "Nuclear changes",
+
+    fusion_phase_after: "After",
+
+    fusion_phase_after_short: "Reaction results",
+
+    fusion_live_label: "REACTION EXPLANATION",
+
+    fusion_complete: "Fusion Simulation Complete",
+
+    total_energy: "Reaction Energy Released",
+
+    alpha_particles: "3 alpha particles",
+
+    fusion_equation_description:
+        "Proton + boron-11 → three alpha particles",
+
+    fusion_energy_meaning:
+        "This is the energy released by this nuclear reaction. No calculation or memorization is required.",
+
+    fusion_products_meaning:
+        "Each alpha particle is a helium-4 nucleus.",
+
+    fusion_result_desc:
+        "The proton–boron-11 reaction ultimately produces three alpha particles. The energy corresponding to the rest-mass difference is carried mainly by the kinetic energy of the reaction products.",
+
+    fusion_simulation_note:
+        "This educational simulation does not demonstrate net energy gain or electricity generation by a real device.",
+
+    fusion_return_hint:
+        "You have completed the observation. If you are working on Challenge 02, return to the challenge page to answer the questions."
+
+});
+
 function t(key) {
 
     return (
@@ -1152,6 +1277,9 @@ function applyLanguage() {
 
     /* 重新套用 Fusion 當前狀態語言 */
     refreshFusionLanguage();
+    updateReactionLearning(
+        currentReactionStage
+    );
 }
 
 /*
@@ -1160,6 +1288,9 @@ function applyLanguage() {
 let fusionUnityReady = false;
 let fusionUnlocked = false;
 let fusionCompleted = false;
+
+/* 目前動畫階段 */
+let currentReactionStage = "IDLE";
 let lastFusionEnergyUpdate = 0;
 
 /* 目前 Fusion 畫面所使用的翻譯狀態 */
@@ -1237,104 +1368,144 @@ const info = {
     zh: {
 
         rough_pump: [
+
             "Rough Pump｜前級真空泵",
-            "先移除腔體內大部分氣體，建立後續高真空所需的前級真空。",
-            "降低腔體中的氣體密度，使粒子間的隨機碰撞減少，並為渦輪分子泵進一步建立高真空提供必要條件。"
+
+            "抽走腔體內大部分的空氣。",
+
+            "先減少裝置內的氣體，為後續建立高真空環境做準備。"
+
         ],
+
 
         turbo_pump: [
+
             "Turbo Pump｜渦輪分子泵",
-            "進一步降低腔體壓力，建立實驗所需的高真空環境。",
-            "高速旋轉葉片將氣體分子導向排氣端。隨著氣體密度下降，粒子的平均自由徑增加，可減少不必要的碰撞，使粒子能量傳遞更容易受到控制。"
+
+            "進一步降低腔體中的壓力。",
+
+            "將更多氣體排出裝置，減少其他氣體對實驗的干擾。"
+
         ],
+
 
         gas_supply: [
+
             "Gas Supply｜氣體供應",
-            "提供核融合實驗所需的燃料氣體，可選擇氫或氘；不同燃料會對應不同的核融合反應。",
-            "氣體經調節後進入系統。氫與氘具有不同的核結構，因此後續形成的離子以及可能發生的核融合反應也不同。"
+
+            "提供實驗所需要的氣體。",
+
+            "本次核融合動畫使用氫作為粒子來源，也可以選擇氘進行延伸探索。"
+
         ],
+
 
         gas_mfc: [
+
             "MFC｜質量流量控制器",
-            "控制燃料氣體進入系統的流量，作為 Gas Injection 的流量調節介面。",
-            "MFC 透過流量量測與控制閥調節氣體供應，面板可設定流量並顯示對應的量測變化。"
+
+            "控制進入裝置的氣體流量。",
+
+            "透過流量控制，調節實驗所需的氣體供應。"
+
         ],
+
 
         cooler: [
+
             "Cooler｜冷卻系統",
-            "作為 Alpha-E 操作面板中的輔助熱管理設備，用於降低設備運轉時的熱負荷。",
-            "冷卻系統藉由流體循環帶走熱量。"
+
+            "避免設備在運轉時過熱。",
+
+            "利用冷卻液循環帶走設備產生的熱量。"
+
         ],
+
 
         high_voltage: [
+
             "High Voltage｜高壓系統",
-            "利用高電壓加速帶電離子，使其獲得較高動能並朝固定靶材運動。",
-            "帶電粒子在電場中受到作用力而加速，將電位能轉換為動能。Alpha-E 採線性加速器概念，使加速後的離子撞擊固定靶材，建立核融合反應所需的碰撞條件。"
+
+            "提供帶電粒子加速所需的電位差。",
+
+            "帶電粒子受到電場作用後可以獲得較高的動能。"
+
         ],
+
 
         microwave: [
-            "Microwave RF｜微波射頻系統",
-            "輸入微波能量，使低壓氣體游離形成電漿，並持續提供能量以維持電漿狀態。",
-            "自由電子吸收微波能量後與氣體粒子碰撞，引發游離；持續的微波能量輸入可使粒子保持活化狀態，避免電漿快速衰減。"
+
+            "Microwave｜微波系統",
+
+            "提供能量，使氣體形成電漿。",
+
+            "電子可以脫離原子，形成含有自由電子與離子的電漿。"
+
         ],
+
 
         detector: [
-            "Pressure & Detector｜壓力與偵測",
-            "用於監測腔體壓力，以及觀察與實驗狀態相關的偵測訊號。",
-            "感測器將物理量轉換為電訊號，並透過圖表呈現變化趨勢。本模組中的 PN 與 PSD 圖形為互動模擬顯示。"
-        ],
-    },
 
+            "Pressure & Detector｜壓力與偵測",
+
+            "觀察腔體壓力與模擬訊號。",
+
+            "利用數值及圖表呈現實驗狀態的變化。"
+
+        ]
+
+    },
 
     en: {
 
         rough_pump: [
             "Rough Pump",
-            "Removes most of the gas from the chamber to establish the rough vacuum required before high-vacuum pumping.",
-            "Reducing the gas density decreases random particle collisions and provides the conditions required for the turbo pump to establish a higher vacuum."
+            "Removes most of the air from the chamber.",
+            "Prepares the chamber for high-vacuum pumping."
         ],
 
         turbo_pump: [
             "Turbo Pump",
-            "Further reduces the chamber pressure to establish the high-vacuum environment required for the experiment.",
-            "High-speed rotor blades direct gas molecules toward the exhaust. As gas density decreases, the particle mean free path increases, reducing unwanted collisions and allowing more controlled energy transfer."
+            "Further reduces chamber pressure.",
+            "Removes more gas to reduce interference with the experiment."
         ],
 
         gas_supply: [
             "Gas Supply",
-            "Supplies the fusion fuel gas. Hydrogen or Deuterium can be selected, and different fuels correspond to different fusion reactions.",
-            "The gas is regulated before entering the system. Hydrogen and Deuterium have different nuclear structures, so they form different ions and correspond to different possible fusion reactions."
+            "Provides gas for the experiment.",
+            "Hydrogen is used for this fusion demonstration. Deuterium is available for optional exploration."
         ],
 
         gas_mfc: [
-            "MFC｜Mass Flow Controller",
-            "Controls the flow of fuel gas entering the system as part of the Gas Injection process.",
-            "The MFC regulates gas supply through flow measurement and valve control, allowing the flow setting and corresponding measured response to be observed on the panel."
+            "MFC | Mass Flow Controller",
+            "Controls the gas flow.",
+            "Regulates the gas supplied to the experiment."
         ],
 
         cooler: [
-            "Cooler｜Cooling System",
-            "Serves as an auxiliary thermal-management component in the Alpha-E operating panel.",
-            "The cooling system removes heat through fluid circulation."
+            "Cooler",
+            "Prevents equipment from overheating.",
+            "Removes heat through coolant circulation."
         ],
 
         high_voltage: [
-            "High Voltage System",
-            "Uses a high voltage to accelerate charged ions, increasing their kinetic energy and directing them toward a fixed target.",
-            "Charged particles accelerate in an electric field, converting electric potential energy into kinetic energy. Alpha-E uses a linear-accelerator concept in which accelerated ions strike a fixed target to create the collision conditions required for fusion."
+            "High Voltage",
+            "Provides a potential difference for ion acceleration.",
+            "Charged particles can gain kinetic energy in an electric field."
         ],
 
         microwave: [
-            "Microwave RF System",
-            "Supplies microwave energy to ionize the low-pressure gas, generate plasma, and continuously sustain the plasma state.",
-            "Free electrons absorb microwave energy and collide with gas particles, causing ionization. Continuous microwave energy input keeps the particles energized and helps prevent the plasma from decaying."
+            "Microwave",
+            "Provides energy to form plasma.",
+            "Electrons can separate from atoms, forming plasma with free electrons and ions."
         ],
 
         detector: [
             "Pressure & Detector",
-            "Monitors chamber pressure and displays detection signals associated with the experimental state.",
-            "Sensors convert physical quantities into electrical signals, which are visualized as changing trends. The PN and PSD plots in this module are interactive simulation displays."
-        ],
+            "Displays pressure and simulated signals.",
+            "Shows changes in the experimental state using readings and charts."
+        ]
+
     }
 };
 
@@ -1602,191 +1773,436 @@ function updateGuide(){
 /* =========================================================
    Alpha-E 文字操作導引
 ========================================================= */
+/* =========================================================
+   Alpha-E：目前操作、下一步及觀察重點
+========================================================= */
 
 function updateAlphaActionGuide() {
 
-    const current =
-        document.getElementById(
-            "alphaCurrentAction"
-        );
-
-    const next =
-        document.getElementById(
-            "alphaNextAction"
-        );
+    const current = $("alphaCurrentAction");
+    const next = $("alphaNextAction");
+    const stage = $("alphaLearningStage");
+    const observation = $("alphaObservationText");
+    const returnBtn = $("vacuumReturnChallenge");
 
     if (!current || !next) {
         return;
     }
 
 
-    // STEP 1：Power
+    const zh =
+        currentLanguage !== "en";
+
+
+    /* 更新目前的三個主要學習階段 */
+
+    let learningStage;
+
+    if (!s.power || !isVacuumReady()) {
+
+        learningStage = zh
+            ? "01｜準備實驗環境"
+            : "01 | Prepare the environment";
+
+    } else if (!s.beam ||
+        s.gasType !== "Hydrogen") {
+
+        learningStage = zh
+            ? "02｜提高粒子能量"
+            : "02 | Increase particle energy";
+
+    } else {
+
+        learningStage = zh
+            ? "03｜觀察核融合反應"
+            : "03 | Observe fusion";
+
+    }
+
+
+    if (stage) {
+        stage.textContent = learningStage;
+    }
+
+
+    /* 真空就緒後，提供 Challenge 01 返回入口 */
+
+    if (returnBtn) {
+
+        returnBtn.hidden = !(
+            s.power &&
+            isVacuumReady() &&
+            !s.gas
+        );
+
+    }
+
+
+    let currentText = "";
+    let nextText = "";
+    let observationText = "";
+
+
+    /* STEP 1：Power */
+
     if (!s.power) {
 
-        current.textContent =
-            "開啟系統電源（Power On）";
+        currentText = zh
+            ? "按下 Power On（電源開啟）。"
+            : "Press Power On.";
 
-        next.textContent =
-            "啟動前級真空泵（Rough Pump）";
+        nextText = zh
+            ? "啟動 Rough Pump（前級真空泵）。"
+            : "Start the Rough Pump.";
 
-        return;
+        observationText = zh
+            ? "觀察開啟電源後，哪一個設備開始亮起。"
+            : "Observe which device becomes highlighted.";
+
+
+        /* STEP 2-1：Rough Pump */
+
+    } else if (!s.rough) {
+
+        currentText = zh
+            ? "找到 Rough Pump（前級真空泵），按下 On（開啟）。"
+            : "Find the Rough Pump and press On.";
+
+        nextText = zh
+            ? "啟動 Turbo Pump（渦輪分子泵）。"
+            : "Start the Turbo Pump.";
+
+        observationText = zh
+            ? "注意面板中的 Pressure（壓力）數值。"
+            : "Observe the Pressure reading.";
+
+
+        /* STEP 2-2：Turbo Pump */
+
+    } else if (!s.turbo) {
+
+        currentText = zh
+            ? "找到 Turbo Pump（渦輪分子泵），按下 On（開啟）。"
+            : "Find the Turbo Pump and press On.";
+
+        nextText = zh
+            ? "等待真空系統就緒。"
+            : "Wait until the vacuum is ready.";
+
+        observationText = zh
+            ? "觀察啟動真空泵後，壓力數值如何改變。"
+            : "Observe how the pressure reading changes.";
+
+
+        /* STEP 2-3：等待真空 */
+
+    } else if (!isVacuumReady()) {
+
+        currentText = zh
+            ? "等待真空系統顯示「真空已就緒」。"
+            : "Wait for the Vacuum Ready status.";
+
+        nextText = zh
+            ? "Challenge 01 可在真空就緒後返回作答。"
+            : "Return to Challenge 01 when the vacuum is ready.";
+
+        observationText = zh
+            ? "注意 Pressure（壓力）與真空進度條的變化，不需要記錄精確數值。"
+            : "Observe the pressure and vacuum progress. Exact values are not required.";
+
+
+        /* STEP 3-1：Gas Supply */
+
+    } else if (!s.gas) {
+
+        currentText = zh
+            ? "若正在進行 Challenge 02，請選擇氫（Hydrogen），再按下設定氣體。"
+            : "For Challenge 02, select Hydrogen and press Set Up Gas.";
+
+        nextText = zh
+            ? "開啟 MFC（質量流量控制器）。"
+            : "Turn on the MFC.";
+
+        observationText = zh
+            ? "真空環境已建立。如果正在進行 Challenge 01，可以先返回挑戰頁。"
+            : "The vacuum is ready. You may now return to Challenge 01.";
+
+
+        /* STEP 3-2：MFC */
+
+    } else if (!s.mfc) {
+
+        currentText = zh
+            ? "找到 MFC，按下 On（開啟）。"
+            : "Find the MFC and press On.";
+
+        nextText = zh
+            ? "啟動 Cooler（冷卻系統）。"
+            : "Start the Cooler.";
+
+        observationText = zh
+            ? "氣體供應系統會提供後續實驗需要的粒子來源。"
+            : "The gas supply provides particles for the experiment.";
+
+
+        /* STEP 4：Cooling */
+
+    } else if (!s.cooler) {
+
+        currentText = zh
+            ? "找到 Cooler（冷卻系統），按下 On（開啟）。"
+            : "Find the Cooler and press On.";
+
+        nextText = zh
+            ? "啟動 High Voltage（高壓系統）。"
+            : "Start the High Voltage system.";
+
+        observationText = zh
+            ? "冷卻系統的用途是帶走設備運轉時產生的熱量。"
+            : "The cooling system removes heat from the equipment.";
+
+
+        /* STEP 5：High Voltage */
+
+    } else if (!s.hv) {
+
+        currentText = zh
+            ? "找到 High Voltage（高壓系統），按下 On（開啟）。"
+            : "Find High Voltage and press On.";
+
+        nextText = zh
+            ? "啟動 Microwave（微波系統）。"
+            : "Start the Microwave system.";
+
+        observationText = zh
+            ? "高壓系統提供帶電粒子加速所需的電位差。"
+            : "The high-voltage system provides a potential difference for ion acceleration.";
+
+
+        /* STEP 6：Plasma */
+
+    } else if (!s.mw) {
+
+        currentText = zh
+            ? "找到 Microwave（微波系統），按下 On（開啟）。"
+            : "Find Microwave and press On.";
+
+        nextText = zh
+            ? "按下 Beam On（粒子束開啟）。"
+            : "Press Beam On.";
+
+        observationText = zh
+            ? "觀察操作面板及 3D 模型中的電漿變化。"
+            : "Observe plasma formation in the panel and 3D model.";
+
+
+        /* STEP 7：Beam */
+
+    } else if (!s.beam) {
+
+        currentText = zh
+            ? "按下 Beam On（粒子束開啟）。"
+            : "Press Beam On.";
+
+        nextText = zh
+            ? "進入下方的核融合反應模擬。"
+            : "Proceed to the fusion demonstration.";
+
+        observationText = zh
+            ? "觀察粒子束建立後，系統如何進入下一個學習階段。"
+            : "Observe the transition after the ion beam is established.";
+
+
+        /* Deuterium 特殊情況 */
+
+    } else if (s.gasType !== "Hydrogen") {
+
+        currentText = zh
+            ? "本次核融合動畫需要使用氫，請選擇 Hydrogen 並重新設定氣體。"
+            : "Select Hydrogen and set up the gas again for this fusion demonstration.";
+
+        nextText = zh
+            ? "依照操作提示重新建立粒子束。"
+            : "Follow the guidance to establish the ion beam again.";
+
+        observationText = zh
+            ? "不同種類的原子核可能對應不同的核融合反應。"
+            : "Different nuclei may participate in different fusion reactions.";
+
+
+        /* Fusion 模型尚未就緒 */
+
+    } else if (!fusionUnlocked ||
+        !fusionUnityReady) {
+
+        currentText = zh
+            ? "等待下方核融合動畫就緒。"
+            : "Wait until the fusion animation is ready.";
+
+        nextText = zh
+            ? "按下 Start Reaction（開始反應）。"
+            : "Press Start Reaction.";
+
+        observationText = zh
+            ? "模型載入完成後即可開始觀察反應。"
+            : "Observe the reaction once the model is ready.";
+
+
+        /* STEP 8：尚未完成反應 */
+
+    } else if (!fusionCompleted) {
+
+        currentText = zh
+            ? "前往下方核融合區域，依反應狀態使用開始、暫停或繼續按鈕。"
+            : "Use Start, Pause, or Resume in the fusion section below.";
+
+        nextText = zh
+            ? "觀察反應前後的粒子變化及能量資訊。"
+            : "Observe the particles and energy information.";
+
+        observationText = zh
+            ? "不需要記住反應中每一種原子核的名稱，注意最後的反應結果即可。"
+            : "Focus on the reaction results rather than memorizing intermediate nuclei.";
+
+
+        /* 全部完成 */
+
+    } else {
+
+        currentText = zh
+            ? "核融合反應模擬已完成 ✓"
+            : "Fusion simulation complete.";
+
+        nextText = zh
+            ? "返回 Challenge 02 作答，或重新觀看反應。"
+            : "Return to Challenge 02 or replay the reaction.";
+
+        observationText = zh
+            ? "請回想反應前後的粒子變化，以及核反應與能量釋放的關係。"
+            : "Recall the changes in particles and the release of energy.";
+
     }
 
 
-    // STEP 2-1：Rough Pump
-    if (!s.rough) {
+    current.textContent = currentText;
 
-        current.textContent =
-            "啟動前級真空泵（Rough Pump）";
+    next.textContent = nextText;
 
-        next.textContent =
-            "再啟動渦輪分子泵（Turbo Pump）";
 
-        return;
+    if (observation) {
+        observation.textContent =
+            observationText;
+    }
+
+}
+
+/* =========================================================
+   目前應操作的按鈕及觀察區域高亮
+========================================================= */
+
+function updateLearningHighlights() {
+
+    document
+        .querySelectorAll(".learning-target")
+        .forEach(el => {
+
+            el.classList.remove(
+                "learning-target"
+            );
+
+        });
+
+
+    const detector =
+        document.querySelector(
+            '.device[data-device="detector"]'
+        );
+
+    if (detector) {
+
+        detector.classList.toggle(
+            "learning-observe-target",
+            s.power &&
+            s.rough &&
+            !s.gas
+        );
+
     }
 
 
-    // STEP 2-2：Turbo Pump
-    if (!s.turbo) {
+    let selector = "";
 
-        current.textContent =
-            "啟動渦輪分子泵（Turbo Pump）";
 
-        next.textContent =
-            "等待系統建立高真空";
+    if (!s.power) {
 
-        return;
+        selector = "#powerOn";
+
+    } else if (!s.rough) {
+
+        selector =
+            '[data-cmd="rough:on"]';
+
+    } else if (!s.turbo) {
+
+        selector =
+            '[data-cmd="turbo:on"]';
+
+    } else if (!isVacuumReady()) {
+
+        selector = "";
+
+    } else if (!s.gas) {
+
+        selector = "#setupGas";
+
+    } else if (!s.mfc) {
+
+        selector =
+            '[data-cmd="mfc:on"]';
+
+    } else if (!s.cooler) {
+
+        selector =
+            '[data-cmd="cooler:on"]';
+
+    } else if (!s.hv) {
+
+        selector =
+            '[data-cmd="hv:on"]';
+
+    } else if (!s.mw) {
+
+        selector =
+            '[data-cmd="mw:on"]';
+
+    } else if (!s.beam) {
+
+        selector = "#beamOn";
+
+    } else if (s.gasType !== "Hydrogen") {
+
+        selector = "#gasType";
+
     }
 
 
-    // STEP 2-3：等待真空完成
-    if (!isVacuumReady()) {
+    if (selector) {
 
-        current.textContent =
-            "等待真空進度達到就緒狀態";
+        const target =
+            document.querySelector(
+                selector
+            );
 
-        next.textContent =
-            "選擇氣體並按下「設定氣體」";
+        if (target && !target.disabled) {
 
-        return;
+            target.classList.add(
+                "learning-target"
+            );
+
+        }
+
     }
 
-
-    // STEP 3-1：Gas
-    if (!s.gas) {
-
-        current.textContent =
-            "選擇 Hydrogen 或 Deuterium，並按下「設定氣體」";
-
-        next.textContent =
-            "開啟 MFC，讓氣體進入系統";
-
-        return;
-    }
-
-
-    // STEP 3-2：MFC
-    if (!s.mfc) {
-
-        current.textContent =
-            "開啟 MFC（質量流量控制器）";
-
-        next.textContent =
-            "啟動冷卻系統（Cooler）";
-
-        return;
-    }
-
-
-    // STEP 4：Cooling
-    if (!s.cooler) {
-
-        current.textContent =
-            "啟動冷卻系統（Cooler）";
-
-        next.textContent =
-            "啟動高壓系統（High Voltage）";
-
-        return;
-    }
-
-
-    // STEP 5：High Voltage
-    if (!s.hv) {
-
-        current.textContent =
-            "啟動高壓系統（High Voltage）";
-
-        next.textContent =
-            "啟動微波系統形成電漿";
-
-        return;
-    }
-
-
-    // STEP 6：Plasma
-    if (!s.mw) {
-
-        current.textContent =
-            "啟動微波系統（Microwave），形成並維持電漿";
-
-        next.textContent =
-            "建立高能粒子束（Beam On）";
-
-        return;
-    }
-
-
-    // STEP 7：Beam
-    if (!s.beam) {
-
-        current.textContent =
-            "按下 Beam On，建立高能粒子束";
-
-        next.textContent =
-            s.gasType === "Hydrogen"
-                ? "進入 p–¹¹B 核融合反應示意"
-                : "觀察目前核種是否符合 p–¹¹B 反應條件";
-
-        return;
-    }
-
-
-    // Deuterium 特殊情況
-    if (
-        s.beam &&
-        s.gasType !== "Hydrogen"
-    ) {
-
-        current.textContent =
-            "目前已建立氘離子束；請將氣體改成 Hydrogen 並重新設定";
-
-        next.textContent =
-            "重新完成後續步驟，再建立質子束";
-
-        return;
-    }
-
-
-    // STEP 8：Fusion 尚未完成
-    if (!fusionCompleted) {
-
-        current.textContent =
-            "前往下方 p–¹¹B 區域，按下「開始反應」";
-
-        next.textContent =
-            "觀察反應過程與能量釋放";
-
-        return;
-    }
-
-
-    // 全部完成
-    current.textContent =
-        "Alpha-E 與 p–¹¹B 核融合反應已完成 ✓";
-
-    next.textContent =
-        "可重新播放反應，或返回 Alpha-E 繼續操作";
 }
 
 /* =========================================================
@@ -3002,9 +3418,263 @@ window.addEventListener(
 );
 
 /* =========================================================
-   Fusion Section
+   A5：核融合動畫同步教學解說
 ========================================================= */
 
+const reactionLearningText = {
+
+    zh: {
+
+        IDLE: [
+
+            "準備觀察核融合反應",
+
+            "本次動畫呈現質子與硼-11 原子核的反應。",
+
+            "請注意反應前的粒子，以及反應開始後的變化。"
+
+        ],
+
+        APPROACH: [
+
+            "質子正在接近硼-11",
+
+            "具有較高動能的質子朝向硼-11 原子核運動。",
+
+            "觀察質子與硼-11 之間的距離如何改變。"
+
+        ],
+
+        CAPTURE: [
+
+            "原子核開始發生核反應",
+
+            "質子與硼-11 發生核反應，形成新的中間狀態。",
+
+            "注意原子核的結構開始產生變化。"
+
+        ],
+
+        C12_EXCITED: [
+
+            "形成不穩定的中間狀態",
+
+            "反應過程中形成具有較高能量的碳-12 激發態。",
+
+            "不需要記住名稱，注意接下來原子核如何改變。"
+
+        ],
+
+        C12_BREAK: [
+
+            "原子核正在產生新的反應產物",
+
+            "中間狀態進一步改變，形成氦-4 與鈹-8。",
+
+            "觀察原本聚集的粒子如何重新組合。"
+
+        ],
+
+        BE8_UNSTABLE: [
+
+            "反應仍在繼續",
+
+            "形成的鈹-8 不穩定，接下來還會發生變化。",
+
+            "注意畫面中的反應產物數量。"
+
+        ],
+
+        BE8_BREAK: [
+
+            "形成更多反應產物",
+
+            "鈹-8 進一步分裂，形成兩個氦-4 原子核。",
+
+            "觀察新形成的粒子，以及能量資訊的變化。"
+
+        ],
+
+        FINISHED: [
+
+            "核融合反應模擬完成",
+
+            "這個反應最終形成三個 α 粒子，並釋放能量。",
+
+            "請比較反應前後的粒子種類，並閱讀下方的反應結果。"
+
+        ]
+
+    },
+
+
+    en: {
+
+        IDLE: [
+            "Get ready to observe fusion",
+            "This animation demonstrates a proton reacting with boron-11.",
+            "Observe the particles before and after the reaction."
+        ],
+
+        APPROACH: [
+            "The proton approaches boron-11",
+            "A proton with relatively high kinetic energy moves toward the boron-11 nucleus.",
+            "Observe the changing distance between the particles."
+        ],
+
+        CAPTURE: [
+            "The nuclear reaction begins",
+            "The proton and boron-11 form an intermediate nuclear state.",
+            "Observe the changes in the nuclear structure."
+        ],
+
+        C12_EXCITED: [
+            "An unstable intermediate state forms",
+            "The reaction forms an excited carbon-12 nucleus.",
+            "Focus on the nuclear changes rather than memorizing the name."
+        ],
+
+        C12_BREAK: [
+            "New reaction products are forming",
+            "The intermediate state changes into helium-4 and beryllium-8.",
+            "Observe how the particles rearrange."
+        ],
+
+        BE8_UNSTABLE: [
+            "The reaction continues",
+            "Beryllium-8 is unstable and undergoes further changes.",
+            "Observe the number of reaction products."
+        ],
+
+        BE8_BREAK: [
+            "More reaction products form",
+            "Beryllium-8 breaks into two helium-4 nuclei.",
+            "Observe the new particles and energy information."
+        ],
+
+        FINISHED: [
+            "Fusion simulation complete",
+            "The reaction ultimately forms three alpha particles and releases energy.",
+            "Compare the particles before and after the reaction."
+        ]
+
+    }
+
+};
+
+
+/* 更新動畫解說及三階段進度 */
+
+function updateReactionLearning(
+    stage = currentReactionStage
+) {
+
+    const language =
+        currentLanguage === "en"
+            ? "en"
+            : "zh";
+
+
+    const validStage =
+        Object.prototype.hasOwnProperty.call(
+            reactionLearningText[language],
+            stage
+        )
+            ? stage
+            : "IDLE";
+
+
+    currentReactionStage =
+        validStage;
+
+
+    const content =
+        reactionLearningText[language]
+        [validStage];
+
+
+    const title =
+        $("fusionLiveTitle");
+
+    const description =
+        $("fusionLiveDescription");
+
+    const observation =
+        $("fusionLiveObservation");
+
+
+    if (title) {
+        title.textContent = content[0];
+    }
+
+    if (description) {
+        description.textContent = content[1];
+    }
+
+    if (observation) {
+        observation.textContent = content[2];
+    }
+
+
+    let phase = "before";
+
+
+    if (validStage === "FINISHED") {
+
+        phase = "after";
+
+    } else if (
+        validStage !== "IDLE" &&
+        validStage !== "APPROACH"
+    ) {
+
+        phase = "during";
+
+    }
+
+
+    const phases = [
+
+        "before",
+        "during",
+        "after"
+
+    ];
+
+
+    const currentIndex =
+        phases.indexOf(phase);
+
+
+    document
+        .querySelectorAll(
+            "[data-reaction-phase]"
+        )
+        .forEach(element => {
+
+            const index =
+                phases.indexOf(
+                    element.dataset.reactionPhase
+                );
+
+            element.classList.toggle(
+                "current",
+                index === currentIndex
+            );
+
+            element.classList.toggle(
+                "complete",
+                index < currentIndex ||
+                validStage === "FINISHED"
+            );
+
+        });
+
+}
+
+/* =========================================================
+   Fusion Section
+========================================================= */
 /*
  * Beam On 完成後解鎖 Fusion 區域。
  *
@@ -3110,6 +3780,8 @@ function lockFusionSection() {
 
     fusionUnlocked = false;
     fusionCompleted = false;
+
+    updateReactionLearning("IDLE");
 
     const section =
         $("fusion-section");
@@ -3372,6 +4044,8 @@ window.addEventListener(
 
             const stage =
                 message.stage || "IDLE";
+
+            updateReactionLearning(stage);
 
             //console.log(
             //    "Fusion Reaction Stage：",
@@ -3846,6 +4520,7 @@ function update() {
     updateGuide();
     updateFlowProgress();
     updateAlphaActionGuide();
+    updateLearningHighlights();
 }
 function live() {
 
@@ -4362,6 +5037,8 @@ function completeFusionReaction() {
 
     fusionCompleted = true;
 
+    updateReactionLearning("FINISHED");
+
     /* =========================
        Fusion 控制面板
     ========================= */
@@ -4544,7 +5221,7 @@ $("fusionRestart").onclick = () => {
 
     /* 重設 Fusion 完成狀態 */
     fusionCompleted = false;
-
+    updateReactionLearning("IDLE");
 
     /* 隱藏 Fusion Complete 結果卡 */
     const result =
@@ -4609,7 +5286,7 @@ $("fusionReplay").onclick = () => {
 
 
     fusionCompleted = false;
-
+    updateReactionLearning("IDLE");
 
     const result =
         $("fusionResult");

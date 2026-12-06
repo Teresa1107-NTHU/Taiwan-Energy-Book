@@ -6952,3 +6952,286 @@ input[type="radio"]:disabled {
         padding: 20px;
     }
 }
+
+/* =========================================================
+   A1：新版精簡核融合先備知識
+========================================================= */
+
+#emerging .emerging-basics {
+    margin: 28px 0 30px;
+    padding: 26px;
+    border: 1px solid #dfe5eb;
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+#emerging .emerging-basics-head {
+    margin-bottom: 22px;
+}
+
+    #emerging .emerging-basics-head .eyebrow {
+        display: block;
+        margin-bottom: 5px;
+        color: #8a939b;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+    }
+
+    #emerging .emerging-basics-head h3 {
+        margin-bottom: 8px;
+        color: #111827;
+        font-size: 1.45rem;
+    }
+
+    #emerging .emerging-basics-head p {
+        color: #111111;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+
+/* =========================================================
+   四張先備知識卡片：2 × 2
+========================================================= */
+
+.fusion-foundation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.fusion-foundation-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e7ec;
+    border-radius: 16px;
+    background: #ffffff;
+}
+
+
+/* 卡片標題 */
+
+.foundation-card-head {
+    margin-bottom: 14px;
+}
+
+    .foundation-card-head > span {
+        display: block;
+        margin-bottom: 5px;
+        color: #28798a;
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .07em;
+    }
+
+    .foundation-card-head h4 {
+        margin: 0;
+        color: #111827;
+        font-size: 1.2rem;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+
+/* =========================================================
+   示意圖
+========================================================= */
+
+.foundation-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 190px;
+    padding: 12px;
+    border: 1px solid #e5e9ee;
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+    .foundation-visual svg {
+        display: block;
+        width: 100%;
+        max-width: 390px;
+        height: auto;
+    }
+
+
+/* =========================================================
+   教學文字
+========================================================= */
+
+.foundation-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 9px;
+    margin-top: 16px;
+}
+
+    .foundation-card-content > p {
+        margin: 0;
+        color: #111111;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+
+/* =========================================================
+   原子結構：粒子圖例
+========================================================= */
+
+.foundation-particle-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 3px 0 6px;
+}
+
+    .foundation-particle-legend > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #111111;
+        font-size: .9rem;
+    }
+
+    .foundation-particle-legend i {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 23px;
+        height: 23px;
+        border-radius: 50%;
+        color: #ffffff;
+        font-size: .85rem;
+        font-style: normal;
+        font-weight: 800;
+    }
+
+    .foundation-particle-legend .particle-proton {
+        background: #d97770;
+    }
+
+    .foundation-particle-legend .particle-neutron {
+        background: #779bbd;
+    }
+
+    .foundation-particle-legend .particle-electron {
+        background: #549e88;
+    }
+
+
+/* =========================================================
+   卡片核心重點
+========================================================= */
+
+.foundation-card-content > .foundation-takeaway {
+    margin-top: auto;
+    padding: 12px 14px;
+    border-left: 3px solid #63daf4;
+    border-radius: 8px;
+    background: #eff8fb;
+    color: #111827;
+    font-size: .95rem;
+    line-height: 1.8;
+}
+
+.foundation-takeaway strong {
+    color: #236878;
+}
+
+
+/* 示意圖補充說明 */
+
+.foundation-caption {
+    display: block;
+    margin-top: 10px;
+    color: #6b7280;
+    font-size: .75rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =========================================================
+   銜接 Tokamak 與 Alpha-E
+========================================================= */
+
+.foundation-transition {
+    margin-top: 22px;
+    padding: 18px 20px;
+    border: 1px solid #d5e6ed;
+    border-radius: 12px;
+    background: #f5fafc;
+}
+
+    .foundation-transition > strong {
+        display: block;
+        margin-bottom: 7px;
+        color: #111827;
+        font-size: 1.08rem;
+        font-weight: 800;
+    }
+
+    .foundation-transition p {
+        margin: 5px 0;
+        color: #111111;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+
+/* =========================================================
+   平板版
+========================================================= */
+
+@media (max-width: 980px) {
+
+    .fusion-foundation-grid {
+        gap: 14px;
+    }
+
+    .fusion-foundation-card {
+        padding: 16px;
+    }
+
+    .foundation-visual {
+        min-height: 150px;
+        padding: 8px;
+    }
+
+    .foundation-card-head h4 {
+        font-size: 1.1rem;
+    }
+}
+
+/* =========================================================
+   手機與較窄的畫面
+========================================================= */
+
+@media (max-width: 700px) {
+
+    #emerging .emerging-basics {
+        padding: 16px;
+    }
+
+    .fusion-foundation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fusion-foundation-card {
+        padding: 16px;
+    }
+
+    .foundation-visual {
+        min-height: 0;
+    }
+
+    .foundation-transition {
+        padding: 14px 16px;
+    }
+}

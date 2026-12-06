@@ -85,19 +85,28 @@
 
                     <div class="thermal-model-frame">
 
-                        <div class="thermal-unity-wrapper">
+                        <div class="thermal-unity-wrapper"
+                             id="thermalViewerWrapper">
+
+                            <div class="model-loading"
+                                 id="thermalModelStatus"
+                                 role="status"
+                                 aria-live="polite">
+
+                                正在載入火力 3D 模型……
+
+                            </div>
 
                             <iframe id="thermalUnity"
-                                    src="https://teresa1107-nthu.github.io/Thermal-Power-Plant-Unity/"
+                                    data-model-src="https://teresa1107-nthu.github.io/Thermal-Power-Plant-Unity/"
                                     title="天然氣火力發電廠 3D 互動模型"
-                                    loading="lazy"
+                                    loading="eager"
                                     scrolling="no"
                                     allowfullscreen
                                     sandbox="allow-scripts allow-same-origin">
                             </iframe>
 
                         </div>
-
                     </div>
 
                 </div>

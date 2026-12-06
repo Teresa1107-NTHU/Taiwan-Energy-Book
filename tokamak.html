@@ -92,10 +92,19 @@
                             <div class="tokamak-model-shell"
                                  id="tokamakViewerWrapper">
 
+                                <div class="model-loading"
+                                     id="tokamakModelStatus"
+                                     role="status"
+                                     aria-live="polite">
+
+                                    正在載入 Tokamak 3D 模型……
+
+                                </div>
+
                                 <iframe id="tokamakModel"
-                                        src="https://my-3d-proxy.loveleehom9.workers.dev/tokamak/reactor"
+                                        data-model-src="https://my-3d-proxy.loveleehom9.workers.dev/tokamak/reactor"
                                         title="Tokamak 核融合裝置 3D 互動模型"
-                                        loading="lazy"
+                                        loading="eager"
                                         allowfullscreen>
                                 </iframe>
 

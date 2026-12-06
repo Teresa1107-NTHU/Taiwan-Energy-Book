@@ -426,6 +426,299 @@ function requestSubmissionInfo() {
 
 }
 
+/* =========================================================
+   B6：共用 3D 模型載入管理
+========================================================= */
+
+
+/*
+ * 使用 WeakMap 保存各 iframe 的載入狀態。
+ * 避免同一個 iframe 被重複初始化。
+ */
+
+const modelLoadStates = new WeakMap();
+
+
+function bindLearningModelLoad(
+    iframe,
+    statusId,
+    modelName,
+    reloadModel
+) {
+
+    if (!iframe) return;
+
+
+    /* 避免重複綁定 */
+
+    if (modelLoadStates.has(iframe)) {
+
+        return;
+
+    }
+
+
+    const status =
+        document.getElementById(statusId);
+
+    if (!status) return;
+
+
+    const state = {
+
+        loaded: false,
+
+        slowTimer: null,
+
+        hideTimer: null
+
+    };
+
+
+    modelLoadStates.set(
+        iframe,
+        state
+    );
+
+
+    status.classList.remove(
+        "ready",
+        "model-load-slow"
+    );
+
+
+    status.setAttribute(
+        "role",
+        "status"
+    );
+
+    status.setAttribute(
+        "aria-live",
+        "polite"
+    );
+
+
+    status.textContent =
+        `正在載入${modelName} 3D 模型……`;
+
+
+    /*
+     * 確認此 iframe
+     * 仍然是目前頁面使用的模型。
+     */
+
+    function isCurrentModel() {
+
+        return (
+
+            iframe.isConnected &&
+
+            document.getElementById(
+                iframe.id
+            ) === iframe
+
+        );
+
+    }
+
+
+    /* 模型頁面載入完成 */
+
+    iframe.addEventListener(
+        "load",
+        () => {
+
+            if (!isCurrentModel()) return;
+
+
+            state.loaded = true;
+
+
+            clearTimeout(
+                state.slowTimer
+            );
+
+            clearTimeout(
+                state.hideTimer
+            );
+
+
+            status.classList.remove(
+                "ready",
+                "model-load-slow"
+            );
+
+
+            status.textContent =
+                "模型頁面已載入，請待模型畫面出現後開始操作。";
+
+
+            state.hideTimer =
+                setTimeout(() => {
+
+                    if (!isCurrentModel()) return;
+
+                    status.classList.add(
+                        "ready"
+                    );
+
+                }, 2500);
+
+        }
+    );
+
+
+    /* 載入時間較長時顯示提示 */
+
+    state.slowTimer =
+        setTimeout(() => {
+
+            if (
+
+                state.loaded ||
+
+                !isCurrentModel()
+
+            ) return;
+
+
+            status.classList.add(
+                "model-load-slow"
+            );
+
+
+            status.replaceChildren();
+
+
+            const message =
+                document.createElement("div");
+
+            message.textContent =
+                "模型載入時間較長，可以繼續等待或重新載入。";
+
+
+            const retryBtn =
+                document.createElement("button");
+
+
+            retryBtn.type =
+                "button";
+
+            retryBtn.className =
+                "model-retry-btn";
+
+            retryBtn.textContent =
+                "重新載入模型";
+
+
+            retryBtn.addEventListener(
+                "click",
+                () => {
+
+                    if (!isCurrentModel()) return;
+
+                    reloadModel();
+
+                }
+            );
+
+
+            status.append(
+                message,
+                retryBtn
+            );
+
+        }, 20000);
+    /* 初次載入時，先綁定事件再設定網址 */
+
+    const initialUrl =
+        iframe.dataset.modelSrc;
+
+
+    if (initialUrl) {
+
+        iframe.removeAttribute(
+            "data-model-src"
+        );
+
+        iframe.src =
+            initialUrl;
+
+    }
+}
+
+
+/* 清除舊模型的計時器 */
+
+function disposeLearningModelLoad(iframe) {
+
+    if (!iframe) return;
+
+
+    const state =
+        modelLoadStates.get(iframe);
+
+
+    if (!state) return;
+
+
+    clearTimeout(
+        state.slowTimer
+    );
+
+
+    clearTimeout(
+        state.hideTimer
+    );
+
+
+    modelLoadStates.delete(
+        iframe
+    );
+
+}
+
+
+/* 檢查 iframe 頁面是否完成載入 */
+
+function canUseLearningModel(iframe) {
+
+    if (
+
+        !iframe ||
+
+        !iframe.contentWindow
+
+    ) {
+
+        showLearningToast(
+            "模型尚未載入，請稍後再操作。"
+        );
+
+        return false;
+
+    }
+
+
+    const state =
+        modelLoadStates.get(iframe);
+
+
+    if (!state || !state.loaded) {
+
+        showLearningToast(
+            "模型仍在載入中，請等待模型畫面出現後再操作。"
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
 // =====================================================
 // 火力發電 Unity 網頁控制
 // =====================================================
@@ -538,28 +831,39 @@ let thermalCurrentStep = -1;
 // =====================================================
 // 傳送一般控制指令給 Unity
 // =====================================================
-
 function sendThermalCommand(command) {
 
     const iframe =
-        document.getElementById("thermalUnity");
+        document.getElementById(
+            "thermalUnity"
+        );
 
-    if (
-        !iframe ||
-        !iframe.contentWindow
-    ) {
-        return;
+
+    if (!canUseLearningModel(iframe)) {
+
+        return false;
+
     }
 
-    iframe.contentWindow.postMessage(
-        {
-            type: "THERMAL_COMMAND",
-            command: command
-        },
-        "*"
-    );
-}
 
+    iframe.contentWindow.postMessage(
+
+        {
+
+            type: "THERMAL_COMMAND",
+
+            command: command
+
+        },
+
+        "*"
+
+    );
+
+
+    return true;
+
+}
 
 // =====================================================
 // 下一步
@@ -587,11 +891,14 @@ function thermalNext() {
     ) {
         return;
     }
+    if (!sendThermalCommand("NEXT")) {
+
+        return;
+
+    }
 
 
     thermalCurrentStep++;
-
-    sendThermalCommand("NEXT");
 
     updateThermalPanel();
 }
@@ -605,25 +912,122 @@ function thermalPrevious() {
     if (thermalCurrentStep <= 0) {
         return;
     }
+    if (!sendThermalCommand("PREVIOUS")) {
+
+        return;
+
+    }
+
 
     thermalCurrentStep--;
 
-    sendThermalCommand("PREVIOUS");
-
     updateThermalPanel();
+
 }
 
 
 // =====================================================
 // 重設
 // =====================================================
+/* =========================================================
+   B6：重新載入火力 Unity 模型
+========================================================= */
 
-function thermalReset() {
+function reloadThermalModel() {
+
+    const wrapper =
+        document.getElementById(
+            "thermalViewerWrapper"
+        );
+
+    const oldIframe =
+        document.getElementById(
+            "thermalUnity"
+        );
+
+
+    if (!wrapper || !oldIframe) {
+
+        return;
+
+    }
+
+
+    /*
+     * 保留原有 iframe 屬性，
+     * 包含 sandbox 與模型網址。
+     */
+
+    const modelUrl =
+        oldIframe.getAttribute("src");
+
+    const iframe =
+        oldIframe.cloneNode(false);
+
+
+    iframe.removeAttribute("src");
+
+
+    disposeLearningModelLoad(
+        oldIframe
+    );
+
+
+    oldIframe.remove();
+
 
     thermalCurrentStep = -1;
 
-    sendThermalCommand("RESET");
 
+    const slider =
+        document.getElementById(
+            "thermalGasSlider"
+        );
+
+
+    if (slider) {
+
+        slider.value = 0;
+
+    }
+
+
+    bindLearningModelLoad(
+
+        iframe,
+
+        "thermalModelStatus",
+
+        "火力",
+
+        reloadThermalModel
+
+    );
+
+
+    iframe.src = modelUrl;
+
+
+    wrapper.appendChild(iframe);
+
+
+    setThermalGas(0);
+
+    updateThermalPanel();
+
+    updateThermalHint();
+
+}
+function thermalReset() {
+
+    if (!sendThermalCommand("RESET")) {
+
+        return;
+
+    }
+
+
+    thermalCurrentStep = -1;
 
     /*
      * Gas Input 回到 0。
@@ -926,34 +1330,66 @@ function setThermalGas(value) {
 // =====================================================
 // 頁面載入時初始化火力控制面板
 // =====================================================
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
 
-document.addEventListener("DOMContentLoaded", () => {
+        const slider =
+            document.getElementById(
+                "thermalGasSlider"
+            );
 
-    const slider =
-        document.getElementById("thermalGasSlider");
+        const iframe =
+            document.getElementById(
+                "thermalUnity"
+            );
 
-    if (!slider) {
-        return;
+
+        if (!slider || !iframe) {
+
+            return;
+
+        }
+
+
+        bindLearningModelLoad(
+
+            iframe,
+
+            "thermalModelStatus",
+
+            "火力",
+
+            reloadThermalModel
+
+        );
+
+
+        slider.value = 0;
+
+        thermalCurrentStep = -1;
+
+
+        slider.addEventListener(
+            "input",
+            () => {
+
+                setThermalGas(
+                    slider.value
+                );
+
+            }
+        );
+
+
+        /* 初始化中文操作介面 */
+
+        setThermalGas(0);
+
+        updateThermalPanel();
+
     }
-
-    // 初始狀態
-    slider.value = 0;
-    thermalCurrentStep = -1;
-
-    // 正式綁定 Gas Input 滑桿
-    slider.addEventListener("input", () => {
-        setThermalGas(slider.value);
-    });
-
-    slider.addEventListener("change", () => {
-        setThermalGas(slider.value);
-    });
-
-    // 初始化介面
-    setThermalGas(0);
-    updateThermalPanel();
-});
-
+);
 
 console.log(
     "THERMAL LEARNING MODULE LOADED"
@@ -1126,33 +1562,27 @@ function sendNuclearAction(action) {
     const iframe =
         getNuclearIframe();
 
-    if (
-        !iframe ||
-        !iframe.contentWindow
-    ) {
 
-        console.warn(
-            "Nuclear iframe 尚未準備完成"
-        );
+    if (!canUseLearningModel(iframe)) {
 
         return false;
+
     }
+
 
     iframe.focus();
 
     iframe.contentWindow.focus();
+
 
     iframe.contentWindow.postMessage(
         action,
         "*"
     );
 
-    console.log(
-        "Nuclear postMessage:",
-        action
-    );
 
     return true;
+
 }
 
 // =====================================================
@@ -1218,46 +1648,56 @@ function nuclearReset() {
             "nuclearViewerWrapper"
         );
 
-    if (!wrapper) {
-        return;
-    }
+    if (!wrapper) return;
+
 
     const oldIframe =
         getNuclearIframe();
 
+
     if (oldIframe) {
+
+        disposeLearningModelLoad(
+            oldIframe
+        );
+
         oldIframe.remove();
+
     }
 
+
     const iframe =
-        document.createElement(
-            "iframe"
-        );
+        document.createElement("iframe");
+
 
     iframe.id =
         "nuclearModel";
 
-    iframe.src =
-        NUCLEAR_MODEL_URL;
-
     iframe.title =
         "壓水式核能發電 3D 互動模型";
+
+    iframe.loading =
+        "eager";
 
     iframe.allowFullscreen =
         true;
 
-    wrapper.appendChild(
-        iframe
-    );
 
-    nuclearCurrentStep =
-        -1;
+    nuclearCurrentStep = -1;
 
-    bindNuclearIframeLoad(
-        iframe
-    );
+
+    bindNuclearIframeLoad(iframe);
+
+
+    iframe.src =
+        NUCLEAR_MODEL_URL;
+
+
+    wrapper.appendChild(iframe);
+
 
     updateNuclearPanel();
+
 }
 
 // =====================================================
@@ -1414,55 +1854,20 @@ function updateNuclearPanel() {
 // =====================================================
 // 核能 iframe 載入狀態
 // =====================================================
-function bindNuclearIframeLoad(
-    iframe
-) {
+function bindNuclearIframeLoad(iframe) {
 
-    const status =
-        document.getElementById(
-            "nuclearModelStatus"
-        );
+    bindLearningModelLoad(
 
-    if (!iframe) {
-        return;
-    }
+        iframe,
 
-    if (status) {
+        "nuclearModelStatus",
 
-        status.classList.remove(
-            "ready"
-        );
+        "核能",
 
-        status.textContent =
-            "正在載入核能 3D 模型……";
-    }
+        nuclearReset
 
-    iframe.addEventListener(
-        "load",
-        () => {
-
-            if (status) {
-
-                status.textContent =
-                    "3D 模型已載入";
-
-                setTimeout(
-                    () => {
-
-                        status.classList.add(
-                            "ready"
-                        );
-
-                    },
-                    500
-                );
-            }
-
-            console.log(
-                "Nuclear model loaded"
-            );
-        }
     );
+
 }
 
 // =====================================================
@@ -1650,21 +2055,13 @@ function getWindIframe() {
 // 傳送控制訊號給 EnergyEncyclopedia
 // 每次只送一次，不額外模擬 click
 // =====================================================
-
 function sendWindAction(action) {
 
     const iframe =
         getWindIframe();
 
 
-    if (
-        !iframe ||
-        !iframe.contentWindow
-    ) {
-
-        console.warn(
-            "Wind iframe 尚未準備完成"
-        );
+    if (!canUseLearningModel(iframe)) {
 
         return false;
 
@@ -1682,16 +2079,9 @@ function sendWindAction(action) {
     );
 
 
-    console.log(
-        "Wind postMessage:",
-        action
-    );
-
-
     return true;
 
 }
-
 
 // =====================================================
 // 下一步
@@ -1761,7 +2151,6 @@ function windPrevious() {
 // =====================================================
 // 重設
 // =====================================================
-
 function windReset() {
 
     const wrapper =
@@ -1769,10 +2158,7 @@ function windReset() {
             "windViewerWrapper"
         );
 
-
-    if (!wrapper) {
-        return;
-    }
+    if (!wrapper) return;
 
 
     const oldIframe =
@@ -1780,50 +2166,49 @@ function windReset() {
 
 
     if (oldIframe) {
+
+        disposeLearningModelLoad(
+            oldIframe
+        );
+
         oldIframe.remove();
+
     }
 
 
     const iframe =
-        document.createElement(
-            "iframe"
-        );
+        document.createElement("iframe");
 
 
     iframe.id =
         "windModel";
+
+    iframe.title =
+        "水平軸風力發電機 3D 互動模型";
+
+    iframe.loading =
+        "eager";
+
+    iframe.allowFullscreen =
+        true;
+
+
+    windCurrentStep = -1;
+
+
+    bindWindIframeLoad(iframe);
 
 
     iframe.src =
         WIND_MODEL_URL;
 
 
-    iframe.title =
-        "水平軸風力發電機 3D 互動模型";
-
-
-    iframe.allowFullscreen =
-        true;
-
-
-    wrapper.appendChild(
-        iframe
-    );
-
-
-    windCurrentStep =
-        -1;
-
-
-    bindWindIframeLoad(
-        iframe
-    );
+    wrapper.appendChild(iframe);
 
 
     updateWindPanel();
 
 }
-
 
 // =====================================================
 // 更新右側中文說明
@@ -1990,68 +2375,21 @@ function updateWindPanel() {
 // =====================================================
 // iframe 載入狀態
 // =====================================================
+function bindWindIframeLoad(iframe) {
 
-function bindWindIframeLoad(
-    iframe
-) {
+    bindLearningModelLoad(
 
-    const status =
-        document.getElementById(
-            "windModelStatus"
-        );
+        iframe,
 
+        "windModelStatus",
 
-    if (!iframe) {
-        return;
-    }
+        "風力",
 
+        windReset
 
-    if (status) {
-
-        status.classList.remove(
-            "ready"
-        );
-
-
-        status.textContent =
-            "正在載入風力 3D 模型……";
-
-    }
-
-
-    iframe.addEventListener(
-        "load",
-        () => {
-
-            if (status) {
-
-                status.textContent =
-                    "3D 模型已載入";
-
-
-                setTimeout(
-                    () => {
-
-                        status.classList.add(
-                            "ready"
-                        );
-
-                    },
-                    500
-                );
-
-            }
-
-
-            console.log(
-                "Wind model loaded"
-            );
-
-        }
     );
 
 }
-
 
 // =====================================================
 // 頁面初始化
@@ -2231,33 +2569,27 @@ function sendHydroAction(action) {
     const iframe =
         getHydroIframe();
 
-    if (
-        !iframe ||
-        !iframe.contentWindow
-    ) {
 
-        console.warn(
-            "Hydro iframe 尚未準備完成"
-        );
+    if (!canUseLearningModel(iframe)) {
 
         return false;
+
     }
+
 
     iframe.focus();
 
     iframe.contentWindow.focus();
+
 
     iframe.contentWindow.postMessage(
         action,
         "*"
     );
 
-    console.log(
-        "Hydro postMessage:",
-        action
-    );
 
     return true;
+
 }
 
 // =====================================================
@@ -2319,46 +2651,56 @@ function hydroReset() {
             "hydroViewerWrapper"
         );
 
-    if (!wrapper) {
-        return;
-    }
+    if (!wrapper) return;
+
 
     const oldIframe =
         getHydroIframe();
 
+
     if (oldIframe) {
+
+        disposeLearningModelLoad(
+            oldIframe
+        );
+
         oldIframe.remove();
+
     }
 
+
     const iframe =
-        document.createElement(
-            "iframe"
-        );
+        document.createElement("iframe");
+
 
     iframe.id =
         "hydroModel";
 
-    iframe.src =
-        HYDRO_MODEL_URL;
-
     iframe.title =
         "水力發電廠 3D 互動模型";
+
+    iframe.loading =
+        "eager";
 
     iframe.allowFullscreen =
         true;
 
-    wrapper.appendChild(
-        iframe
-    );
 
-    hydroCurrentStep =
-        -1;
+    hydroCurrentStep = -1;
 
-    bindHydroIframeLoad(
-        iframe
-    );
+
+    bindHydroIframeLoad(iframe);
+
+
+    iframe.src =
+        HYDRO_MODEL_URL;
+
+
+    wrapper.appendChild(iframe);
+
 
     updateHydroPanel();
+
 }
 
 // =====================================================
@@ -2514,57 +2856,21 @@ function updateHydroPanel() {
 // =====================================================
 // iframe 載入狀態
 // =====================================================
-function bindHydroIframeLoad(
-    iframe
-) {
+function bindHydroIframeLoad(iframe) {
 
-    const status =
-        document.getElementById(
-            "hydroModelStatus"
-        );
+    bindLearningModelLoad(
 
-    if (!iframe) {
-        return;
-    }
+        iframe,
 
-    if (status) {
+        "hydroModelStatus",
 
-        status.classList.remove(
-            "ready"
-        );
+        "水力",
 
-        status.textContent =
-            "正在載入水力 3D 模型……";
-    }
+        hydroReset
 
-    iframe.addEventListener(
-        "load",
-        () => {
-
-            if (status) {
-
-                status.textContent =
-                    "3D 模型已載入";
-
-                setTimeout(
-                    () => {
-
-                        status.classList.add(
-                            "ready"
-                        );
-
-                    },
-                    500
-                );
-            }
-
-            console.log(
-                "Hydro model loaded"
-            );
-        }
     );
-}
 
+}
 
 // =====================================================
 // 水力頁面初始化
@@ -2758,41 +3064,33 @@ function getSolarIframe() {
 // =====================================================
 // 傳送控制訊號給模型
 // =====================================================
-
 function sendSolarAction(action) {
 
     const iframe =
         getSolarIframe();
 
-    if (
-        !iframe ||
-        !iframe.contentWindow
-    ) {
 
-        console.warn(
-            "Solar iframe 尚未準備完成"
-        );
+    if (!canUseLearningModel(iframe)) {
 
         return false;
+
     }
+
 
     iframe.focus();
 
     iframe.contentWindow.focus();
+
 
     iframe.contentWindow.postMessage(
         action,
         "*"
     );
 
-    console.log(
-        "Solar postMessage:",
-        action
-    );
 
     return true;
-}
 
+}
 
 // =====================================================
 // 下一步
@@ -2850,7 +3148,6 @@ function solarPrevious() {
 // =====================================================
 // 重設
 // =====================================================
-
 function solarReset() {
 
     const wrapper =
@@ -2858,50 +3155,57 @@ function solarReset() {
             "solarViewerWrapper"
         );
 
-    if (!wrapper) {
-        return;
-    }
+    if (!wrapper) return;
+
 
     const oldIframe =
         getSolarIframe();
 
+
     if (oldIframe) {
+
+        disposeLearningModelLoad(
+            oldIframe
+        );
+
         oldIframe.remove();
+
     }
 
 
     const iframe =
-        document.createElement(
-            "iframe"
-        );
+        document.createElement("iframe");
+
 
     iframe.id =
         "solarModel";
 
-    iframe.src =
-        SOLAR_MODEL_URL;
-
     iframe.title =
         "太陽光電發電廠 3D 互動模型";
+
+    iframe.loading =
+        "eager";
 
     iframe.allowFullscreen =
         true;
 
-    wrapper.appendChild(
-        iframe
-    );
+
+    solarCurrentStep = -1;
 
 
-    solarCurrentStep =
-        -1;
+    bindSolarIframeLoad(iframe);
 
-    bindSolarIframeLoad(
-        iframe
-    );
+
+    iframe.src =
+        SOLAR_MODEL_URL;
+
+
+    wrapper.appendChild(iframe);
+
 
     updateSolarPanel();
-}
 
+}
 
 // =====================================================
 // 更新右側中文說明
@@ -3072,60 +3376,21 @@ function updateSolarPanel() {
 // =====================================================
 // iframe 載入狀態
 // =====================================================
+function bindSolarIframeLoad(iframe) {
 
-function bindSolarIframeLoad(
-    iframe
-) {
+    bindLearningModelLoad(
 
-    const status =
-        document.getElementById(
-            "solarModelStatus"
-        );
+        iframe,
 
-    if (!iframe) {
-        return;
-    }
+        "solarModelStatus",
 
+        "太陽光電",
 
-    if (status) {
+        solarReset
 
-        status.classList.remove(
-            "ready"
-        );
-
-        status.textContent =
-            "正在載入太陽光電 3D 模型……";
-    }
-
-
-    iframe.addEventListener(
-        "load",
-        () => {
-
-            if (status) {
-
-                status.textContent =
-                    "3D 模型已載入";
-
-                setTimeout(
-                    () => {
-
-                        status.classList.add(
-                            "ready"
-                        );
-
-                    },
-                    500
-                );
-            }
-
-            console.log(
-                "Solar model loaded"
-            );
-        }
     );
-}
 
+}
 
 // =====================================================
 // 太陽光電頁面初始化
@@ -3412,33 +3677,26 @@ function sendTokamakAction(action) {
         getTokamakIframe();
 
 
-    if (
-        !iframe ||
-        !iframe.contentWindow
-    ) {
-
-        console.warn(
-            "Tokamak iframe 尚未準備完成"
-        );
+    if (!canUseLearningModel(iframe)) {
 
         return false;
+
     }
+
 
     iframe.focus();
 
     iframe.contentWindow.focus();
+
 
     iframe.contentWindow.postMessage(
         action,
         "*"
     );
 
-    console.log(
-        "Tokamak postMessage:",
-        action
-    );
 
     return true;
+
 }
 
 // =====================================================
@@ -3509,10 +3767,7 @@ function tokamakReset() {
             "tokamakViewerWrapper"
         );
 
-
-    if (!wrapper) {
-        return;
-    }
+    if (!wrapper) return;
 
 
     const oldIframe =
@@ -3520,51 +3775,48 @@ function tokamakReset() {
 
 
     if (oldIframe) {
+
+        disposeLearningModelLoad(
+            oldIframe
+        );
+
         oldIframe.remove();
+
     }
 
 
     const iframe =
-        document.createElement(
-            "iframe"
-        );
+        document.createElement("iframe");
 
 
     iframe.id =
         "tokamakModel";
+
+    iframe.title =
+        "Tokamak 核融合裝置 3D 互動模型";
+
+    iframe.loading =
+        "eager";
+
+    iframe.allowFullscreen =
+        true;
+
+
+    tokamakCurrentStep = -1;
+
+
+    bindTokamakIframeLoad(iframe);
 
 
     iframe.src =
         TOKAMAK_MODEL_URL;
 
 
-    iframe.title =
-        "Tokamak 反應器 3D 互動模型";
-
-
-    iframe.loading =
-        "lazy";
-
-
-    iframe.allowFullscreen =
-        true;
-
-
-    wrapper.appendChild(
-        iframe
-    );
-
-
-    tokamakCurrentStep =
-        -1;
-
-
-    bindTokamakIframeLoad(
-        iframe
-    );
+    wrapper.appendChild(iframe);
 
 
     updateTokamakPanel();
+
 }
 
 // =====================================================
@@ -3736,26 +3988,20 @@ if (resetBtn) {
 // =====================================================
 // Tokamak iframe 載入狀態
 // =====================================================
+function bindTokamakIframeLoad(iframe) {
 
-function bindTokamakIframeLoad(
-    iframe
-) {
+    bindLearningModelLoad(
 
-    if (!iframe) {
-        return;
-    }
+        iframe,
 
+        "tokamakModelStatus",
 
-    iframe.addEventListener(
-        "load",
-        () => {
+        "Tokamak",
 
-            console.log(
-                "Tokamak model loaded"
-            );
+        tokamakReset
 
-        }
     );
+
 }
 
 // =====================================================

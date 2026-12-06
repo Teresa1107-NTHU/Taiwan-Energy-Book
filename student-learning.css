@@ -9047,3 +9047,95 @@ textarea[data-save="fuel_explain"] {
         padding: 13px 14px;
     }
 }
+
+/* =========================================================
+   B6：3D 模型載入狀態與異常處理
+========================================================= */
+
+
+/* =========================
+   模型提示的定位容器
+========================= */
+
+.thermal-unity-wrapper {
+    position: relative;
+}
+
+
+/* =========================
+   共用模型載入提示
+========================= */
+
+.model-loading {
+    left: 14px;
+    right: auto;
+    bottom: 14px;
+    z-index: 5;
+    max-width: calc(100% - 28px);
+    padding: 10px 13px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 8px;
+    background: rgba(13,17,23,.9);
+    color: #ffffff;
+    font-size: .83rem;
+    line-height: 1.65;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+
+    /* 載入提示結束後隱藏 */
+
+    .model-loading.ready {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+
+    /* =========================
+   模型載入時間較長
+========================= */
+
+    .model-loading.model-load-slow {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        max-width: 360px;
+        border-color: rgba(255,255,255,.2);
+        pointer-events: auto;
+    }
+
+
+/* =========================
+   重新載入模型按鈕
+========================= */
+
+.model-retry-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 6px;
+    background: rgba(255,255,255,.1);
+    color: #ffffff;
+    font-size: .8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+
+    .model-retry-btn:hover {
+        background: rgba(255,255,255,.18);
+    }
+
+
+    .model-retry-btn:focus-visible {
+        outline: 2px solid #a9c9da;
+        outline-offset: 2px;
+    }
